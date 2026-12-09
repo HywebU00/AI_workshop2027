@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設計中心 AI 工作坊｜主題與選題</title>
+<meta name="claude:search" content="設計中心 AI 工作坊的主題與選題簡報式網頁，以 1920×1080 舞台逐頁呈現 A 到 G 七大創作方向與 13 個參考情境，以方向鍵切換。由 Claude 製作的版本，供同仁比較不同 AI 的設計效果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- loads without blocking: a slow or dropped font request must never leave the screen blank -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root {
+  --paper: #FAFAF7;
+  --ink: #111111;
+  --muted: #55554F;
+  --line: #11111122;
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur: .7s;
+  --tc: 'Noto Sans TC', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --latin: 'Inter', 'Helvetica Neue', Arial, var(--tc);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; }
+body { font-family: var(--tc); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: 50% 50%;
+  overflow: hidden; background: var(--paper);
+  --mx: 0; --my: 0;
+}
+
+/* ---------- chrome ---------- */
+.top { position: absolute; left: 120px; right: 120px; top: 56px; display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--latin); font-weight: 600; font-size: 18px; letter-spacing: .16em; z-index: 5; pointer-events: none; }
+.top .zh { font-family: var(--tc); letter-spacing: .3em; font-weight: 500; }
+#pageno { font-variant-numeric: tabular-nums; }
+#dots { position: absolute; left: 120px; bottom: 52px; display: flex; gap: 12px; z-index: 6; }
+#dots button { all: unset; cursor: pointer; height: 30px; min-width: 30px; padding: 0 9px; border-radius: 15px; display: grid; place-items: center;
+  font-family: var(--latin); font-weight: 800; font-size: 14px; color: var(--muted); border: 1.5px solid var(--line); transition: all .3s var(--ease-out); }
+#dots button:hover { border-color: var(--ink); color: var(--ink); }
+#dots button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#keys { position: absolute; right: 120px; bottom: 56px; font-family: var(--tc); font-size: 17px; color: var(--muted); z-index: 5; transition: opacity .4s; }
+#keys kbd { font-family: var(--latin); font-size: 14px; border: 1.5px solid var(--line); border-radius: 6px; padding: 1px 7px; margin: 0 4px; color: var(--ink); }
+
+/* ---------- slides ---------- */
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+.ph { display: inline-block; }
+.rv { opacity: 0; transform: translateY(36px); transition: opacity .5s ease, transform var(--dur) var(--ease-out); }
+.slide.on .rv { opacity: 1; transform: none; transition-delay: calc(var(--d, 0) * 70ms + 120ms); }
+
+/* ---------- forms (shared by hero and static shapes) ---------- */
+.form { position: relative; display: grid; place-items: center; font-size: calc(var(--w) / 10);
+  width: var(--w); height: var(--h); border-radius: var(--r); background: var(--bg); transform: rotate(var(--rot)); }
+.form .pat { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.form .dots { background-image: radial-gradient(#00A36C 31%, transparent 33%); background-size: 2em 2em; background-position: center; }
+.form .stripes { background: repeating-linear-gradient(180deg, var(--ink) 0 1em, transparent 1em 1.85em); }
+.form .petals { background: conic-gradient(#FF7AC6 0 12.5%, transparent 0 25%, #FF7AC6 0 37.5%, transparent 0 50%, #FF7AC6 0 62.5%, transparent 0 75%, #FF7AC6 0 87.5%, transparent 0); }
+.form .dashed { border: .22em dashed var(--ink); }
+.form[data-l="C"] .dots, .form[data-l="E"] .stripes, .form[data-l="F"] .petals, .form[data-l="G"] .dashed { opacity: 1; }
+.form .ltr { position: relative; font-family: var(--latin); font-weight: 900; font-size: 4.6em; line-height: 1; color: var(--fg);
+  transform: rotate(calc(var(--rot) * -1)); transition: color .4s ease; }
+.form[data-l="C"] .ltr, .form[data-l="E"] .ltr { background: var(--paper); padding: 0 .12em; }
+.form[data-l="F"] .ltr { background: var(--paper); border-radius: 50%; width: 1.2em; height: 1.2em; display: grid; place-items: center; }
+
+/* ---------- hero ---------- */
+#hero { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0;
+  transform: translate(var(--x), var(--y)) scale(var(--k, 1));
+  transition: transform var(--dur) var(--ease), opacity .4s ease; }
+#hero.on { opacity: 1; }
+#hero .par { transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 14px)); transition: transform .6s var(--ease-out); }
+#hero .form { transition: width var(--dur) var(--ease), height var(--dur) var(--ease), border-radius var(--dur) var(--ease),
+  background-color var(--dur) var(--ease), transform var(--dur) var(--ease), font-size var(--dur) var(--ease); }
+#hero.jump, #hero.jump .form { transition: none !important; }
+
+/* ---------- cover ---------- */
+.cover .title { position: absolute; left: 120px; top: 250px; margin: 0; font-weight: 900; font-size: 210px; line-height: 1.02; letter-spacing: -.01em; }
+.cover .eyebrow { position: absolute; left: 124px; top: 190px; font-family: var(--latin); font-weight: 800; font-size: 22px; letter-spacing: .2em; }
+.cover .intro { position: absolute; left: 124px; top: 760px; width: 640px; font-size: 30px; line-height: 1.75; font-weight: 500; }
+.cover .start { position: absolute; left: 124px; top: 920px; font-size: 18px; color: var(--muted); }
+.cover .field { position: absolute; left: 860px; top: 130px; width: 960px; height: 820px; }
+.cover .field .s { position: absolute; transform: translate(calc(var(--mx) * var(--z) * 1px), calc(var(--my) * var(--z) * 1px)); transition: transform .8s var(--ease-out); }
+.cover .field .s .form { animation: float 7s ease-in-out infinite alternate; animation-delay: var(--ad); }
+@keyframes float { from { translate: 0 0; } to { translate: 0 -18px; } }
+
+/* ---------- overview ---------- */
+.overview h2 { position: absolute; left: 120px; top: 150px; margin: 0; font-size: 96px; font-weight: 900; letter-spacing: .01em; }
+.overview .lead { position: absolute; left: 124px; top: 290px; width: 1320px; margin: 0; font-size: 30px; line-height: 1.7; font-weight: 500; }
+.overview .row { position: absolute; left: 120px; right: 120px; top: 470px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
+.overview .col { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; }
+.overview .col .slot { height: 200px; display: flex; align-items: center; }
+.overview .col .form { transition: transform .5s var(--ease-out); }
+.overview .col:hover .form, .ov .col:focus-visible .form { transform: rotate(var(--rot)) scale(1.08) rotate(-6deg); }
+.overview .col .nm { margin-top: 26px; font-size: 28px; font-weight: 900; white-space: nowrap; }
+.overview .col .nm b { font-family: var(--latin); margin-right: 10px; }
+.overview .col .sm { margin-top: 12px; font-size: 20px; line-height: 1.6; color: var(--muted); padding-right: 8px; }
+.overview .note { position: absolute; left: 124px; top: 900px; margin: 0; font-size: 24px; font-weight: 700; padding-left: 20px; border-left: 6px solid var(--ink); }
+
+/* ---------- category ---------- */
+.cat .left { position: absolute; left: 120px; top: 0; width: 640px; height: 100%; }
+.cat .nm { position: absolute; left: 0; top: 560px; margin: 0; font-size: 104px; font-weight: 900; line-height: 1.05; white-space: nowrap; }
+.cat .ld { position: absolute; left: 4px; top: 700px; margin: 0; font-size: 38px; font-weight: 700; line-height: 1.5; }
+.cat .ds { position: absolute; left: 4px; top: 830px; width: 600px; margin: 0; font-size: 22px; line-height: 1.8; color: var(--muted); }
+.cat .cards { position: absolute; left: 800px; right: 120px; top: 130px; bottom: 120px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.card { position: relative; background: #fff; border: 1.5px solid #11111117; border-radius: 22px; padding: 30px 40px 30px 128px;
+  box-shadow: 0 14px 40px #1111110d; opacity: .13; transform: translateY(24px); filter: saturate(0);
+  transition: opacity .55s ease, transform .7s var(--ease-out), filter .5s ease; }
+.card.shown { opacity: 1; transform: none; filter: none; }
+.card .code { position: absolute; left: 40px; top: 30px; font-family: var(--latin); font-weight: 900; font-size: 40px; color: var(--c); line-height: 1.1; }
+.card h3 { margin: 0 0 12px; font-size: 36px; font-weight: 900; line-height: 1.3; }
+.card p { text-wrap: pretty; }
+.card .cx { margin: 0; font-size: 25px; line-height: 1.7; }
+.card .q { margin: 12px 0 0; font-size: 27px; line-height: 1.6; font-weight: 700; padding-left: 20px; border-left: 6px solid var(--c); }
+.card .h { margin: 10px 0 0; font-size: 22px; line-height: 1.7; color: var(--muted); }
+.cards.n3 .card { padding-top: 24px; padding-bottom: 24px; }
+.cards.n3 .card h3 { font-size: 33px; margin-bottom: 8px; }
+.cards.n3 .card .cx { font-size: 23px; }
+.cards.n3 .card .q { font-size: 25px; margin-top: 8px; }
+.cat .free { position: absolute; left: 800px; right: 160px; top: 0; bottom: 0; display: flex; align-items: center; }
+.cat .free p { margin: 0; font-size: 48px; line-height: 1.6; font-weight: 700; }
+
+/* ---------- resources ---------- */
+.res h2 { position: absolute; left: 120px; top: 130px; margin: 0; font-size: 80px; font-weight: 900; }
+.res .lead { position: absolute; left: 124px; top: 245px; margin: 0; width: 1300px; font-size: 25px; line-height: 1.7; }
+.res .groups { position: absolute; left: 120px; right: 120px; top: 318px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.res .grp { border-top: 6px solid var(--c); padding-top: 18px; }
+.res .grp h3 { margin: 0 0 12px; font-size: 26px; font-weight: 900; }
+.res .grp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.res .grp li a { font-size: 21px; line-height: 1.35; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--line); }
+.res .grp li a:hover { border-color: var(--ink); }
+.res .grp li span { display: block; font-size: 17px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+.res .low { position: absolute; left: 120px; right: 120px; top: 722px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; font-size: 17px; line-height: 1.6; padding-top: 20px; border-top: 1.5px solid var(--line); }
+.res .low h4 { margin: 0 0 8px; font-size: 21px; font-weight: 900; }
+.res .low p { margin: 0 0 6px; }
+.res .low ul { margin: 0; padding-left: 1.2em; }
+.res .low .ext { columns: 2; column-gap: 32px; list-style: none; padding: 0; }
+.res .low .ext li { break-inside: avoid; margin-bottom: 4px; }
+.res .low .ext a { text-decoration: none; border-bottom: 1.5px solid var(--line); }
+.res .caution { margin-top: 12px !important; font-weight: 700; }
+.res .date { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><span>DESIGN CENTER · AI WORKSHOP</span><span class="zh" id="topzh"></span><span id="pageno"></span></div>
+  <div id="slides"></div>
+  <div id="hero"><div class="par"><div class="form"><div class="pat dots"></div><div class="pat stripes"></div><div class="pat petals"></div><div class="pat dashed"></div><span class="ltr"></span></div></div></div>
+  <nav id="dots" aria-label="頁面"></nav>
+  <div id="keys"></div>
+</div>
+<script id="topics-data" type="application/json">{"title":"設計中心 AI 工作坊｜主題與選題","intro":"六大創作方向＋自由發揮。以下情境可直接採用、調整或自訂；作品形式與工具依題目選擇。","overview":{"text":"運用 AI 擴大設計中心可交付的內容，讓設計師從概念、視覺、互動到服務原型主導提案，為客戶提出新的服務與設計可能。","crossNote":"分類依主要提案價值選擇，技術與作品形式可以跨類。"},"categories":[{"letter":"A","name":"影像創作","desc":"運用影像、動畫、聲音與敘事，重新表達政策、知識、故事或服務內容。可以從既有圖卡與文字轉製，也可以從零創作，思考如何讓觀眾更容易理解、記住或產生感受。","scenarios":[{"code":"A1","title":"政策資訊影像化","text":"某機關已有一套政策說明與澄清圖卡，但資訊分散、名詞多，民眾看完仍不清楚與自己的關係。選一個公開主題或虛構情境，如何透過影像與敘事，把關鍵資訊放進生活場景，讓觀眾理解重點與下一步？","context":"某機關已有一套政策說明與澄清圖卡，但資訊分散、名詞多，民眾看完仍不清楚與自己的關係。","question":"選一個公開主題或虛構情境，如何透過影像與敘事，把關鍵資訊放進生活場景，讓觀眾理解重點與下一步？","hint":""},{"code":"A2","title":"用影像預演服務","text":"客戶正在規劃一項新服務，手上只有文字與流程圖，難以想像實際使用的樣子。如何用動畫或情境影片，呈現使用者遇到的問題、服務介入的時機，以及使用前後的改變，讓影片能幫助提案與討論？","context":"客戶正在規劃一項新服務，手上只有文字與流程圖，難以想像實際使用的樣子。","question":"如何用動畫或情境影片，呈現使用者遇到的問題、服務介入的時機，以及使用前後的改變，讓影片能幫助提案與討論？","hint":""}],"lead":["影像、動畫與敘事，","讓內容容易理解並留下印象。"]},{"letter":"B","name":"互動體驗","desc":"將原本以閱讀、觀看為主的內容，轉成使用者能探索、操作、選擇或參與的體驗。從數位典藏、政府宣導、展覽與文化內容出發，設計互動如何幫助理解、建立記憶或引發興趣。","scenarios":[{"code":"B1","title":"數位典藏主題探索","text":"某文化機構希望推廣一組古籍、老照片或文物，既有頁面主要是圖片與說明，讀者不容易理解素材之間的關係。如何選取一個主題，讓使用者透過探索、比對或選擇，逐步發現其中的細節與故事？","context":"某文化機構希望推廣一組古籍、老照片或文物，既有頁面主要是圖片與說明，讀者不容易理解素材之間的關係。","question":"如何選取一個主題，讓使用者透過探索、比對或選擇，逐步發現其中的細節與故事？","hint":""},{"code":"B2","title":"政府主題與政策遊戲","text":"某個宣導主題與民眾的實際判斷有關，例如職場安全、防災或生活規範，但看過說明不代表遇到情況時知道怎麼做。如何設計一段可參與的情境，讓使用者面對選擇、看見結果，並理解選擇背後的理由？","context":"某個宣導主題與民眾的實際判斷有關，例如職場安全、防災或生活規範，但看過說明不代表遇到情況時知道怎麼做。","question":"如何設計一段可參與的情境，讓使用者面對選擇、看見結果，並理解選擇背後的理由？","hint":""},{"code":"B3","title":"場館手機與 AR 互動","text":"觀眾在展品前往往只能看標示與外觀，難以察覺細節、原貌或背後的故事。如何運用手機、掃描或 AR 等方式，讓觀眾主動觀察與參與，建立展品、所在空間與數位內容之間的連結？","context":"觀眾在展品前往往只能看標示與外觀，難以察覺細節、原貌或背後的故事。","question":"如何運用手機、掃描或 AR 等方式，讓觀眾主動觀察與參與，建立展品、所在空間與數位內容之間的連結？","hint":""}],"lead":["把內容轉成能探索、","操作與參與的體驗。"]},{"letter":"C","name":"開放資料應用","desc":"從民眾日常遇到的不便出發，尋找適合的政府開放資料，整理、整合並轉化為可使用的服務原型。可採黑客松式的發想方式，思考資料如何幫助人查找、比較、判斷，或完成一件生活中的事。","scenarios":[{"code":"C1","title":"用資料改善生活查詢","text":"民眾想找附近的清運服務、公共設施或交通資訊，卻需要在不同網站查找。如何運用公開資料，做出更符合使用情境的查詢與服務原型，讓人理解資料的時間、範圍與可用的下一步？","context":"民眾想找附近的清運服務、公共設施或交通資訊，卻需要在不同網站查找。","question":"如何運用公開資料，做出更符合使用情境的查詢與服務原型，讓人理解資料的時間、範圍與可用的下一步？","hint":""},{"code":"C2","title":"用 GIS 看懂生活環境","text":"假設替環境部規劃網站入口，民眾希望了解所在地周邊環境，卻難以理解資料位置、時間與範圍。如何結合地圖、環境資料與互動設計，讓資訊與生活建立關係？","context":"假設替環境部規劃網站入口，民眾希望了解所在地周邊環境，卻難以理解資料位置、時間與範圍。","question":"如何結合地圖、環境資料與互動設計，讓資訊與生活建立關係？","hint":""}],"lead":["讓公開資料成為","解決生活問題的服務。"]},{"letter":"D","name":"服務創新","desc":"從公司客戶的領域出發，觀察現有服務尚未滿足的需求，提出新的服務內容、流程或使用方式。讓設計師從使用者與服務機會主導發想，再用可體驗的原型，說明新服務如何被使用、能帶來什麼價值。","scenarios":[{"code":"D1","title":"從需求重新設計服務","text":"某機關按業務單位提供服務，但民眾只知道自己想完成什麼，不知道該找誰、從哪裡開始。如何從一種具體需求出發，提出能引導使用者的新服務？例如民眾想辦一場社區活動，卻不清楚服務窗口、需要準備的資訊與可行流程。","context":"某機關按業務單位提供服務，但民眾只知道自己想完成什麼，不知道該找誰、從哪裡開始。","question":"如何從一種具體需求出發，提出能引導使用者的新服務？","hint":"例如民眾想辦一場社區活動，卻不清楚服務窗口、需要準備的資訊與可行流程。"},{"code":"D2","title":"發現服務旅程的新機會","text":"客戶已有查詢、預約、活動或現場服務，但使用者在不同階段仍有未被滿足的需求。選擇一種使用者與一個具體時機，重新設計服務內容或跨管道體驗。可從到訪前、使用中、離開後等階段自行選擇切入點。","context":"客戶已有查詢、預約、活動或現場服務，但使用者在不同階段仍有未被滿足的需求。","question":"選擇一種使用者與一個具體時機，重新設計服務內容或跨管道體驗。","hint":"可從到訪前、使用中、離開後等階段自行選擇切入點。"}],"lead":["為客戶領域提出","新的服務內容與使用方式。"]},{"letter":"E","name":"工作流程創新","desc":"從日常協作、設計、製作與交付中的卡點出發，運用 AI、工具或流程調整，改善重複作業、溝通落差與檢查成本。成果可以是一個工具，也可以是一段能實際示範的新工作流程。","scenarios":[{"code":"E1","title":"讓抽象風格成為共識","text":"客戶、企劃與設計師都說「簡約、有溫度」，心中的想像卻不同。如何讓各方比較、表達偏好、辨識分歧，留下可繼續設計的共識？可以從需求釐清、參考比較、方向確認等環節挑選一個卡點。","context":"客戶、企劃與設計師都說「簡約、有溫度」，心中的想像卻不同。","question":"如何讓各方比較、表達偏好、辨識分歧，留下可繼續設計的共識？","hint":"可以從需求釐清、參考比較、方向確認等環節挑選一個卡點。"},{"code":"E2","title":"一份內容，多種交付","text":"同一份內容需要產出不同尺寸、媒介或格式，修改後常需逐一更新，也容易漏改。如何減少重工，並讓產出更容易檢查、確認與交付？選擇一段真正常見的製作流程，用虛構或公開素材示範改善前後的差異。","context":"同一份內容需要產出不同尺寸、媒介或格式，修改後常需逐一更新，也容易漏改。","question":"如何減少重工，並讓產出更容易檢查、確認與交付？","hint":"選擇一段真正常見的製作流程，用虛構或公開素材示範改善前後的差異。"}],"lead":["改善協作、製作、","檢查與交付的日常卡點。"]},{"letter":"F","name":"創意表現","desc":"以創意概念與藝術指導為核心，深入發揮視覺、字體、動態、聲音與互動的表現力。探索設計主導的網站與數位體驗，做出具有鮮明風格、細節品質與完整體驗的作品，展現設計部門可提出的新案型。","scenarios":[{"code":"F1","title":"有鮮明個性的主題網站","text":"一個展覽、文化活動或品牌，希望網站能傳達獨特個性與氛圍。如何整合構圖、字體、影像、動態與操作節奏，完成具有辨識度的網站提案？從一個完整的設計概念出發，呈現從藝術指導到實際操作的細節品質。","context":"一個展覽、文化活動或品牌，希望網站能傳達獨特個性與氛圍。","question":"如何整合構圖、字體、影像、動態與操作節奏，完成具有辨識度的網站提案？","hint":"從一個完整的設計概念出發，呈現從藝術指導到實際操作的細節品質。"},{"code":"F2","title":"會回應觀眾的互動視覺","text":"活動或展覽希望觀眾的參與能成為作品的一部分。如何讓操作影響畫面、聲音或動態，形成有主題、美感與參與感的互動作品？可以先在手機或一般螢幕完成一個可體驗的單元。","context":"活動或展覽希望觀眾的參與能成為作品的一部分。","question":"如何讓操作影響畫面、聲音或動態，形成有主題、美感與參與感的互動作品？","hint":"可以先在手機或一般螢幕完成一個可體驗的單元。"}],"lead":["發揮視覺、字體、","動態與互動的表現力。"]},{"letter":"G","name":"自由發揮","desc":"從自己的觀察、興趣或工作經驗提出題目，說明想為誰創造什麼價值，並完成可直接體驗的作品。","scenarios":[],"lead":["從自己的觀察與興趣自訂題目，","說明對象、價值與可體驗的成果。"]}],"resources":{"intro":"可從下列來源尋找圖像、典藏內容、3D 模型或結構化資料，再依自己的題目自由組合運用。","groups":[{"name":"文化與典藏","items":[{"name":"開放博物館","url":"https://openmuseum.tw/","desc":"歷史圖像、聲音與藏品說明"},{"name":"故宮 Open Data","url":"https://digitalarchive.npm.gov.tw/opendata/","desc":"書畫、器物圖像與文物說明"},{"name":"國家文化記憶庫","url":"https://tcmb.culture.tw/","desc":"臺灣文化素材與地方故事"},{"name":"Smithsonian Open Access","url":"https://www.si.edu/openaccess","desc":"開放館藏圖像與 3D 資源"},{"name":"The Met Open Access","url":"https://www.metmuseum.org/hubs/open-access","desc":"開放藝術作品圖像與館藏資料"}]},{"name":"生活與環境資料","items":[{"name":"政府資料開放平臺","url":"https://data.gov.tw/","desc":"交通、文化、設施等生活資料"},{"name":"環境部開放資料","url":"https://data.moenv.gov.tw/","desc":"空氣品質、水質等環境資料"},{"name":"中央氣象署開放資料","url":"https://opendata.cwa.gov.tw/","desc":"預報、觀測、雨量等氣象資料"}]},{"name":"GIS 與地理空間","items":[{"name":"國土測繪中心開放圖資","url":"https://www.nlsc.gov.tw/cp.aspx?n=16738","desc":"行政界線、地形與土地利用資料"},{"name":"圖資服務雲下載專區","url":"https://maps.nlsc.gov.tw/pro/download.jsp","desc":"電子地圖圖磚與地形圖下載"},{"name":"圖資服務雲介接平台","url":"https://maps.nlsc.gov.tw/S09SOA/pro/intro.jsp","desc":"底圖、圖層與地圖服務說明"},{"name":"OpenStreetMap","url":"https://www.openstreetmap.org/copyright/en","desc":"全球道路、步道與興趣點資料"}]}],"noteIntro":"下載時保留來源網址與授權標示，確認所選檔案適用於預計的改作與對外展示。資料原型註明資料日期、更新時間，以及真實或模擬範圍。","notes":["開放博物館每個檔案可能有不同授權。","故宮不同解析度圖檔與文字的授權不同，選用時看當筆標示。","Smithsonian 與 The Met 請挑選符合用途的 Open Access／CC0 項目。","GIS 圖資下載與地圖介接服務的申請、授權及使用條件分開確認。","OpenStreetMap 依 ODbL 及來源標示規範使用，圖磚服務另依提供者規範。"],"extended":[{"name":"開放博物館授權與使用說明","url":"https://openmuseum.tw/howto"},{"name":"故宮下載與授權說明範例","url":"https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/16783?dep=U&mode=full"},{"name":"國家文化記憶庫 OpenAPI","url":"https://tcmb.culture.tw/zh-tw/OpenApi"},{"name":"Smithsonian CC0 精選 3D 模型","url":"https://3d.si.edu/collections/openaccesshighlights/"},{"name":"Smithsonian Open Access FAQ","url":"https://www.si.edu/openaccess/faq"},{"name":"氣象觀測資料說明","url":"https://www.cwa.gov.tw/Data/data_catalog/2-1-1.pdf"},{"name":"垃圾清運車輛位置資料範例","url":"https://data.gov.tw/dataset/122972"},{"name":"環境部 AQI 測站資料範例","url":"https://data.moenv.gov.tw/dataset/detail/AQX_P_432"}],"caution":"範例資料注意事項：垃圾車的目前位置資料不直接等於預估到站時間；環境測站值不等於每個住址的精準測量值。選題時確認資料能支撐的範圍。","checkedDate":"2026-12-09","dateLine":"資料來源查閱日期：2026-12-09。"}}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('topics-data').textContent);
+  const stage = document.getElementById('stage');
+  const slidesEl = document.getElementById('slides');
+  const hero = document.getElementById('hero');
+  const heroForm = hero.querySelector('.form');
+  const heroLtr = hero.querySelector('.ltr');
+
+  // Category forms at hero size (stage px). r = [tl, tr, br, bl].
+  const FORMS = {
+    A: { w: 320, h: 320, r: [160, 160, 160, 160], rot: 0,  bg: '#FF3B2F', fg: '#FFFFFF', c: '#FF3B2F' },
+    B: { w: 280, h: 280, r: [0, 0, 0, 0],         rot: 10, bg: '#2448FF', fg: '#FFFFFF', c: '#2448FF' },
+    C: { w: 300, h: 300, r: [0, 0, 0, 0],         rot: 0,  bg: 'transparent', fg: '#00A36C', c: '#00A36C' },
+    D: { w: 260, h: 320, r: [130, 130, 0, 0],     rot: 0,  bg: '#FFC400', fg: '#111111', c: '#E0A800' },
+    E: { w: 320, h: 260, r: [0, 0, 0, 0],         rot: 0,  bg: 'transparent', fg: '#111111', c: '#111111' },
+    F: { w: 320, h: 320, r: [160, 160, 160, 160], rot: 0,  bg: 'transparent', fg: '#111111', c: '#F0509E' },
+    G: { w: 280, h: 280, r: [140, 140, 140, 140], rot: 0,  bg: 'transparent', fg: '#111111', c: '#111111' },
+  };
+  const HERO_BOX = { x: 120, y: 190, w: 340, h: 340 }; // hero is centred in this box on category slides
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const lines = (tag, cls, arr) => {
+    const n = el(tag, cls);
+    arr.forEach((t, i) => { if (i) n.append(el('br')); n.append(t); });
+    return n;
+  };
+  // keep clauses whole: line breaks only after ，。；、 — the text itself is unchanged
+  const phr = (tag, cls, text) => {
+    const n = el(tag, cls);
+    (text.match(/[^，。；？]+[，。；？]?/g) || [text]).forEach(t => n.append(el('span', 'ph', t)));
+    return n;
+  };
+  const rv = (n, d) => { n.classList.add('rv'); n.style.setProperty('--d', d); return n; };
+
+  function formVars(target, letter, k = 1) {
+    const f = FORMS[letter];
+    target.dataset.l = letter;
+    target.style.setProperty('--w', f.w * k + 'px');
+    target.style.setProperty('--h', f.h * k + 'px');
+    target.style.setProperty('--r', f.r.map(v => v * k + 'px').join(' '));
+    target.style.setProperty('--rot', f.rot + 'deg');
+    target.style.setProperty('--bg', f.bg);
+    target.style.setProperty('--fg', f.fg);
+  }
+  function shape(letter, k) {
+    const n = el('div', 'form');
+    ['dots', 'stripes', 'petals', 'dashed'].forEach(p => n.append(el('div', 'pat ' + p)));
+    n.append(el('span', 'ltr', letter));
+    formVars(n, letter, k);
+    return n;
+  }
+
+  // ---------- build slides ----------
+  const slides = [];
+  const add = (kind, node, extra = {}) => { node.classList.add('slide', kind); slidesEl.append(node); slides.push({ kind, node, ...extra }); return node; };
+
+  // 1 cover
+  {
+    const s = el('section');
+    const [main] = DATA.title.split('｜').slice(1);
+    s.append(rv(el('div', 'eyebrow', 'AI WORKSHOP'), 0));
+    const t = rv(el('h1', 'title'), 1);
+    t.append(main.slice(0, 2), el('br'), main.slice(2));
+    s.append(t);
+    s.append(rv(phr('p', 'intro', DATA.intro), 3));
+    s.append(rv(el('p', 'start', '按 → 開始'), 4));
+    const field = el('div', 'field');
+    const spots = { A: [40, 40, .95, 28], B: [430, 10, .8, 18], C: [720, 120, .75, 10], D: [110, 430, .85, 14], E: [420, 470, .8, 24], F: [700, 430, .9, 32], G: [600, 260, .6, 8] };
+    DATA.categories.forEach((c, i) => {
+      const [x, y, k, z] = spots[c.letter];
+      const w = el('div', 's');
+      w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.setProperty('--z', z);
+      const f = shape(c.letter, k);
+      f.style.setProperty('--ad', -i * 1.1 + 's');
+      w.append(f);
+      field.append(rv(w, 2 + i * .6));
+    });
+    s.append(field);
+    add('cover', s, { label: '封面' });
+  }
+
+  // 2 overview
+  {
+    const s = el('section');
+    s.append(rv(el('h2', null, '主題總覽'), 0));
+    s.append(rv(phr('p', 'lead', DATA.overview.text), 1));
+    const row = el('div', 'row');
+    DATA.categories.forEach((c, i) => {
+      const col = el('button', 'col');
+      col.type = 'button';
+      col.dataset.letter = c.letter;
+      const slot = el('div', 'slot');
+      slot.append(shape(c.letter, .5));
+      const nm = el('div', 'nm');
+      nm.append(el('b', null, c.letter), c.name);
+      col.append(slot, nm, el('div', 'sm', c.lead.join('')));
+      col.addEventListener('click', () => go(2 + i));
+      row.append(rv(col, 2 + i * .5));
+    });
+    s.append(row);
+    s.append(rv(phr('p', 'note', DATA.overview.crossNote), 6));
+    add('overview', s, { label: '總覽' });
+  }
+
+  // 3–9 categories
+  DATA.categories.forEach(c => {
+    const s = el('section');
+    s.style.setProperty('--c', FORMS[c.letter].c);
+    const left = el('div', 'left');
+    left.append(rv(el('h2', 'nm', c.name), 1));
+    left.append(rv(lines('p', 'ld', c.lead), 2));
+    s.append(left);
+    let cards = [];
+    if (c.scenarios.length) {
+      const box = el('div', 'cards n' + c.scenarios.length);
+      c.scenarios.forEach(sc => {
+        const card = el('article', 'card');
+        card.append(el('span', 'code', sc.code), el('h3', null, sc.title));
+        if (sc.context) card.append(el('p', 'cx', sc.context));
+        card.append(el('p', 'q', sc.question));
+        if (sc.hint) card.append(el('p', 'h', sc.hint));
+        box.append(card);
+        cards.push(card);
+      });
+      left.append(rv(el('p', 'ds', c.desc), 3));
+      s.append(box);
+    } else {
+      const free = el('div', 'free');
+      free.append(rv(phr('p', null, c.desc), 3));
+      s.append(free);
+    }
+    add('cat', s, { letter: c.letter, cards, label: c.letter, zh: c.letter + '｜' + c.name });
+  });
+
+  // 10 resources
+  {
+    const r = DATA.resources;
+    const s = el('section');
+    s.append(rv(el('h2', null, '素材與開放資料'), 0));
+    s.append(rv(phr('p', 'lead', r.intro), 1));
+    const groups = el('div', 'groups');
+    const tint = ['#FF3B2F', '#00A36C', '#2448FF'];
+    r.groups.forEach((g, i) => {
+      const box = el('div', 'grp');
+      box.style.setProperty('--c', tint[i % 3]);
+      box.append(el('h3', null, g.name));
+      const ul = el('ul');
+      g.items.forEach(it => {
+        const li = el('li');
+        const a = el('a', null, it.name);
+        a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+        li.append(a, el('span', null, it.desc));
+        ul.append(li);
+      });
+      box.append(ul);
+      groups.append(rv(box, 2 + i));
+    });
+    s.append(groups);
+    const low = el('div', 'low');
+    const notes = el('div');
+    notes.append(el('h4', null, '使用與來源說明'), el('p', null, r.noteIntro));
+    const ul = el('ul');
+    r.notes.forEach(t => ul.append(el('li', null, t)));
+    notes.append(ul);
+    const ext = el('div');
+    ext.append(el('h4', null, '延伸來源與資料範例'));
+    const ul2 = el('ul', 'ext');
+    r.extended.forEach(it => {
+      const li = el('li');
+      const a = el('a', null, it.name);
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+      li.append(a);
+      ul2.append(li);
+    });
+    ext.append(ul2, el('p', 'caution', r.caution), el('p', 'date', r.dateLine));
+    low.append(rv(notes, 5), rv(ext, 6));
+    s.append(low);
+    add('res', s, { label: '素材' });
+  }
+
+  // ---------- chrome ----------
+  const dotsEl = document.getElementById('dots');
+  const dotBtns = slides.map((sl, i) => {
+    const b = el('button', null, sl.kind === 'cat' ? sl.letter : String(i + 1));
+    b.type = 'button';
+    b.title = sl.label;
+    b.addEventListener('click', () => go(i));
+    dotsEl.append(b);
+    return b;
+  });
+  const pageno = document.getElementById('pageno');
+  const topzh = document.getElementById('topzh');
+  const keys = document.getElementById('keys');
+
+  // ---------- hero ----------
+  function placeHero(letter, from) {
+    const f = FORMS[letter];
+    if (from) {
+      // start exactly where the overview shape sits, then morph to the category pose
+      hero.classList.add('jump');
+      const s = parseFloat(getComputedStyle(stage).getPropertyValue('--s')) || 1;
+      const st = stage.getBoundingClientRect(), r = from.getBoundingClientRect();
+      const k = (r.width / s) / f.w;
+      hero.style.setProperty('--x', ((r.left - st.left) / s - f.w * (1 - k) / 2) + 'px');
+      hero.style.setProperty('--y', ((r.top - st.top) / s - f.h * (1 - k) / 2) + 'px');
+      hero.style.setProperty('--k', k);
+      formVars(heroForm, letter);
+      heroLtr.textContent = letter;
+      hero.classList.add('on');
+      hero.getBoundingClientRect();
+      hero.classList.remove('jump');
+    }
+    hero.style.setProperty('--x', HERO_BOX.x + (HERO_BOX.w - f.w) / 2 + 'px');
+    hero.style.setProperty('--y', HERO_BOX.y + (HERO_BOX.h - f.h) / 2 + 'px');
+    hero.style.setProperty('--k', 1);
+    formVars(heroForm, letter);
+    heroLtr.textContent = letter;
+    hero.classList.add('on');
+  }
+  function hideHero() {
+    hero.classList.remove('on');
+    hero.style.setProperty('--k', .6);
+  }
+
+  // ---------- navigation ----------
+  const state = { index: -1, revealed: 0 };
+  const total = slides.length;
+
+  function render(prev) {
+    const sl = slides[state.index];
+    slides.forEach((x, i) => x.node.classList.toggle('on', i === state.index));
+    dotBtns.forEach((b, i) => b.classList.toggle('on', i === state.index));
+    pageno.textContent = String(state.index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    topzh.textContent = sl.zh || '設計中心 AI 工作坊';
+    if (sl.kind === 'cat') {
+      const fromOverview = prev != null && slides[prev].kind === 'overview'
+        ? slides[prev].node.querySelector(`.col[data-letter="${sl.letter}"] .form`) : null;
+      placeHero(sl.letter, fromOverview);
+      // entering a slide: set card states instantly so old reveals never fade out on screen
+      const entering = prev != null;
+      if (entering) sl.cards.forEach(c => { c.style.transition = 'none'; });
+      sl.cards.forEach((c, i) => c.classList.toggle('shown', i < state.revealed));
+      if (entering) { void sl.node.offsetWidth; sl.cards.forEach(c => { c.style.transition = ''; }); }
+      const left = sl.cards.length - state.revealed;
+      keys.innerHTML = '';
+      if (left > 0) keys.append(el('kbd', null, '↓'), `下一張情境（還有 ${left} 張）`);
+      else keys.append(el('kbd', null, '→'), state.index < total - 1 ? '下一頁' : '');
+    } else {
+      hideHero();
+      keys.innerHTML = '';
+      if (state.index === 1) keys.append('點圖形可直接進入該類');
+    }
+    history.replaceState(null, '', '#' + (state.index + 1));
+  }
+
+  function go(i, { revealed = 0 } = {}) {
+    i = Math.max(0, Math.min(total - 1, i));
+    const prev = state.index;
+    const cards = slides[i].cards || [];
+    state.index = i;
+    state.revealed = revealed === 'all' ? cards.length : Math.min(revealed, cards.length);
+    render(prev >= 0 && prev !== i ? prev : null);
+  }
+  const next = () => go(state.index + 1);
+  const prevSlide = () => go(state.index - 1, { revealed: 'all' });
+  function step(dir) {
+    const cards = slides[state.index].cards || [];
+    if (dir > 0) {
+      if (state.revealed < cards.length) { state.revealed++; render(null); }
+      else next();
+    } else {
+      if (state.revealed > 0) { state.revealed--; render(null); }
+      else prevSlide();
+    }
+  }
+
+  window.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    let handled = true;
+    if (k === 'ArrowRight') next();
+    else if (k === 'ArrowLeft') prevSlide();
+    else if (k === ' ' || k === 'Spacebar') e.shiftKey ? prevSlide() : next();
+    else if (k === 'ArrowDown' || k === 'PageDown') step(1);
+    else if (k === 'ArrowUp' || k === 'PageUp') step(-1);
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(total - 1);
+    else if (k === 'f' || k === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.();
+    } else handled = false;
+    if (handled) e.preventDefault();
+  });
+
+  // ---------- fit + pointer ----------
+  function fit() {
+    stage.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('pointermove', e => {
+    stage.style.setProperty('--mx', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+    stage.style.setProperty('--my', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+  });
+
+  window.__topics = { go, step, state, slides };
+  fit();
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+})();
+</script>
+</body>
+</html>

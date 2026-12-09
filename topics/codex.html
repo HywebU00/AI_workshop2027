@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ed"><title>主題與選題｜設計中心 AI 工作坊</title>
+<meta name="claude:search" content="設計中心 AI 工作坊的選題指南網頁，左側為 A 到 G 主題索引，右側為可拖曳變形的互動海報與各主題情境、相關素材。由 Codex 製作的版本，供同仁比較不同 AI 的設計效果。">
+<style>
+:root{--reading-size:clamp(1.1875rem,1.5vw,1.375rem);--resource-size:clamp(1.0625rem,1.3vw,1.1875rem);--paper:#f6f4ed;--ink:#1c211d;--muted:#545c54;--red:#bf3a24;--line:#c9ccc2;--mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;--sans:Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,select,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #087fa5;outline-offset:3px}button{background:none;border:0}button:hover,a:hover{color:var(--red)}a{color:var(--red)}body:has(dialog[open]){overflow:hidden}
+.mast,main{width:min(1560px,100%);margin:auto;padding-inline:clamp(22px,4.5vw,80px)}.mast{display:flex;align-items:center;justify-content:space-between;height:84px;position:relative}.mast:after{content:"";position:absolute;height:1px;background:var(--ink);bottom:0;left:clamp(22px,4.5vw,80px);right:clamp(22px,4.5vw,80px)}.identity,.mast nav{display:flex;align-items:center;gap:15px}.identity{font-weight:650;font-size:16px;letter-spacing:.025em}.identity strong{font-size:19px}.mast-rule{display:block;height:18px;width:1px;background:#93998d}.logomark{display:inline-flex;align-items:center;gap:2px;height:32px;width:34px;transform:skew(-13deg);overflow:hidden}.logomark i{display:block;background:var(--red);width:8px;height:21px}.logomark i:nth-child(2){height:32px}.mast nav{gap:25px}.resource-link,footer button{font-size:14px;font-weight:650}.all-btn{background:var(--ink);color:var(--paper);padding:12px 16px;font-weight:700;font-size:14px;border-radius:3px}.all-btn span{padding-left:12px}.all-btn:hover{background:var(--red);color:white}
+.spread{display:grid;grid-template-columns:minmax(275px,.79fr) minmax(0,1.53fr);grid-template-rows:auto 1fr;column-gap:clamp(30px,5vw,92px);align-items:start;margin:clamp(27px,3.1vw,54px) 0 36px}.intro{grid-column:1;grid-row:1}.eyebrow,.index-caption,.exhibit-heading{font-family:var(--mono),var(--sans);font-weight:650}.eyebrow{font-size:11px;letter-spacing:.13em;display:flex;align-items:center;gap:10px;margin:3px 0 16px}.eyebrow i{width:22px;height:3px;background:var(--red)}h1{font-size:clamp(42px,4.9vw,84px);letter-spacing:-.078em;line-height:1.1;margin:0;white-space:nowrap;font-weight:850}h1 span{display:inline-block;background:var(--red);color:transparent;width:.16em;height:.16em;margin-left:.1em}.lead{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.75;color:var(--muted);margin:14px 0 23px;letter-spacing:.02em}.topic-index{grid-column:1;grid-row:2}.index-caption,.exhibit-heading{display:flex;justify-content:space-between;align-items:center;gap:7px}.index-caption{font-size:12px;color:var(--muted);border-bottom:1px solid var(--ink);padding:0 0 10px}.index-caption span:last-child{font-size:10px;letter-spacing:.1em}
+.topic{display:flex;align-items:center;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:10px 11px;gap:15px;min-height:43px;transition:background .17s}.topic .key{font:12px var(--mono);color:var(--muted)}.topic strong{font-size:clamp(1.1875rem,1.6vw,1.5625rem);font-weight:730;letter-spacing:-.025em}.topic .arrow{margin-left:auto;font-size:17px;color:var(--muted)}.topic:hover{background:#eae7df}.topic[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}.topic[aria-pressed=true] span{color:white}
+#exhibit{grid-column:2;grid-row:1/3;min-width:0;scroll-margin-top:12px}.exhibit-heading{font-size:12px;letter-spacing:.05em;border-top:2px solid var(--ink);padding:11px 0 12px}.live-label{display:flex;align-items:center;gap:7px}.live-label i{height:8px;width:8px;background:var(--red);border-radius:50%}#exhibit-label{color:var(--muted)}
+footer{border-top:1px solid var(--ink);padding:16px 0 22px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}footer button{font-size:12px}
+dialog{padding:0;width:min(860px,calc(100% - 30px));max-height:84dvh;color:var(--ink);background:var(--paper);border:1px solid var(--ink);box-shadow:0 14px 80px #151b1938}dialog::backdrop{background:#18241dc4}.sheet-head{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:18px 25px}.sheet-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.05em;margin:0}.sheet-head button{font-size:30px;line-height:1;width:40px;height:40px}#sheet-body{font-size:var(--resource-size);padding:0 25px 24px;line-height:1.8}#sheet-body h3{font-size:1.4rem;margin:22px 0 6px;color:var(--red)}details{border-bottom:1px solid var(--line)}summary{font-size:clamp(1.1875rem,1.55vw,1.375rem);line-height:1.55;padding:13px 0;cursor:pointer;font-weight:700}details p{margin:0 0 12px}.related{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:15px}.related a,#sheet-body li a{text-underline-offset:4px}#sheet-body ul{padding-left:1.2em}
+@media(min-width:1600px){.topic{min-height:56px}}
+@media(max-width:850px){.mast,main{padding-inline:21px}.mast:after{left:21px;right:21px}.spread{grid-template-columns:minmax(215px,.72fr) 1.35fr;column-gap:23px}.identity,.mast nav{gap:10px}}
+@media(max-width:680px){.mast{height:63px}.mast,main{padding-inline:16px}.mast:after{left:16px;right:16px}.identity{gap:7px;font-size:12px}.identity strong{font-size:15px}.logomark{width:24px;height:25px;gap:1px}.logomark i{width:6px;height:17px}.logomark i:nth-child(2){height:24px}.mast-rule{height:13px}.resource-link{display:none}.all-btn{font-size:12px;padding:9px}.all-btn span{padding-left:3px}.spread{display:flex;flex-direction:column;gap:24px;margin-top:24px}.intro,.topic-index,#exhibit{width:100%}.intro{order:0}#exhibit{order:1}.topic-index{order:2}.eyebrow{font-size:10px;margin:0 0 9px}h1{font-size:48px}.desktop-break{display:none}.lead{margin:8px 0 0;line-height:1.6}.exhibit-heading{padding:7px 0}.index-caption{padding-bottom:6px}.topic{min-height:45px}.sheet-head,#sheet-body{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.intro h1{font-size:clamp(35px,3.3vw,55px);white-space:normal}
+#return-cover{font-size:1rem;color:var(--muted);padding:3px 0 3px 12px}
+#return-cover:hover{text-decoration:underline;color:var(--red)}
+.cover-art{aspect-ratio:1.56;background:#ea5939;position:relative;overflow:hidden}
+#poster-art{width:100%;height:100%;display:block;touch-action:pan-y;cursor:ew-resize}
+.cover-tools{display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);padding:12px 18px}
+.cover-tools label{font-size:13px;font-weight:700;white-space:nowrap}
+.cover-tools input{flex:1;min-width:0;accent-color:#ff7955;cursor:ew-resize}
+.cover-tools output{min-width:4ch;font:12px var(--mono);text-align:right}
+.cover-tip{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+@media(max-width:680px){.cover-tools{padding:10px 12px;gap:10px}.intro h1{font-size:34px}.cover-art{aspect-ratio:1.48}}
+
+/* Topic pages */
+.chapter{padding:14px 0 22px;border-bottom:1px solid var(--ink)}
+.chapter h2{font-size:clamp(34px,3.1vw,54px);line-height:1.18;letter-spacing:-.055em;margin:0 0 12px}
+.chapter p{font-size:var(--reading-size);line-height:1.85;color:var(--muted);margin:0;max-width:45em}
+#task-nav{margin:18px 0 0}
+.tasks-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.jump-action,#free-links>button{color:var(--red);font-size:1rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.task-choices{display:flex;flex-wrap:wrap;gap:6px}
+.task-choices button{border:1px solid var(--line);border-radius:2px;font-size:1.0625rem;padding:9px 12px;line-height:1.5}
+.task-choices button[aria-pressed=true]{color:var(--paper);border-color:var(--ink);background:var(--ink)}
+#task-reader{margin-top:22px;border-top:2px solid var(--red);padding-top:20px}
+#task-title,#free-sources h3{font-size:clamp(1.75rem,2.3vw,2.375rem);letter-spacing:-.035em;margin:0 0 9px}
+.situation{font-size:var(--reading-size);line-height:1.8;margin:0 0 1.25em}
+.reading-label{font-size:1.0625rem;line-height:1.5;color:var(--muted);margin:0;font-weight:720}
+.resource-cards,#sheet-body .resource-cards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px}
+.resource-cards li{background:#fffdf7;border:1px solid var(--line);padding:12px 14px;min-width:0}
+.resource-cards a{color:var(--ink);font-size:1.1875rem;font-weight:750;text-decoration-thickness:1px;text-underline-offset:4px;line-height:1.6}
+.resource-cards a:hover{color:var(--red)}
+.resource-cards p{margin:6px 0 0;font-size:var(--resource-size);line-height:1.7;color:var(--muted)}
+#free-sources{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;scroll-margin-top:12px}
+#free-links>button,.jump-action{padding:10px 0;margin-top:4px}
+#sheet-body details[open]{padding-bottom:10px}
+@media(max-width:680px){.chapter{padding:10px 0 14px}.task-choices button{padding:8px 10px}.resource-cards,#sheet-body .resource-cards{grid-template-columns:1fr}.resource-cards li{padding:10px 12px}}
+
+
+</style>
+</head>
+<body>
+<header class="mast"><div class="identity"><span class="logomark" aria-hidden="true"><i></i><i></i><i></i></span><strong>設計中心</strong><span class="mast-rule"></span><span>AI 工作坊</span></div>
+<nav aria-label="首頁導覽"><button class="resource-link" data-open="resources">素材與資料 <span aria-hidden="true">↗</span></button><button class="all-btn" data-open="all">看全部 13 個情境 <span aria-hidden="true">↗</span></button></nav></header>
+<main>
+<div class="spread">
+<section class="intro"><p class="eyebrow"><i></i> AI DESIGN WORKSHOP</p><h1>工作坊選題指南</h1>
+<p class="lead">從熟悉的問題出發，選一個方向，<br class="desktop-break">用 AI 做出可以親手體驗的作品。</p></section>
+<section class="topic-index" aria-label="探索主題"><div class="index-caption"><span>探索主題</span><span>TOPIC INDEX</span></div><div id="topics"></div></section>
+<section id="exhibit" aria-label="工作坊選題指南"><div class="exhibit-heading"><span class="live-label"><i></i><span id="exhibit-kind">互動海報</span></span><button id="return-cover" hidden>← 回首頁海報</button></div><div id="cover">
+  <div class="cover-art"><canvas id="poster-art" role="img" aria-label="主題與選題。朱紅色海報上的兩行米白大字，穿過一道黑色折帶。"></canvas></div>
+  <div class="cover-tools"><label for="composition">調整構圖</label><input id="composition" type="range" min="0" max="100" value="50"><output for="composition" id="composition-value">50%</output></div>
+  <p class="cover-tip">拖曳海報或調整滑桿，試試文字與線條如何變形。</p>
+</div><div id="topic-content" hidden>
+  <header class="chapter">
+    <h2 id="chapter-title" tabindex="-1"></h2>
+    <p id="chapter-intro"></p>
+  </header>
+  <nav id="task-nav" aria-label="選擇子任務"></nav>
+  <article id="task-reader" aria-labelledby="task-title"></article>
+  <section id="free-sources" hidden>
+    <h3>依你的題目找素材</h3><div id="free-links"></div></section>
+</div></section>
+</div>
+<footer><span>設計中心 AI 工作坊</span><button data-open="resources">素材與開放資料 <span aria-hidden="true">↗</span></button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title"></h2><button id="close" aria-label="關閉">×</button></div><div id="sheet-body"></div></dialog>
+<script>
+const workshop = {
+  "topics": [
+    {
+      "id": "A",
+      "title": "影像創作",
+      "body": "運用影像、動畫、聲音與敘事，重新表達政策、知識、故事或服務內容。可以從既有圖卡與文字轉製，也可以從零創作，思考如何讓觀眾更容易理解、記住或產生感受。",
+      "cases": [
+        {
+          "id": "A1",
+          "title": "政策資訊影像化",
+          "body": "某機關已有一套政策說明與澄清圖卡，但資訊分散、名詞多，民眾看完仍不清楚與自己的關係。選一個公開主題或虛構情境，如何透過影像與敘事，把關鍵資訊放進生活場景，讓觀眾理解重點與下一步？",
+          "sources": [
+            "環境部回收百科",
+            "資源回收常見問答"
+          ]
+        },
+        {
+          "id": "A2",
+          "title": "用影像預演服務",
+          "body": "客戶正在規劃一項新服務，手上只有文字與流程圖，難以想像實際使用的樣子。如何用動畫或情境影片，呈現使用者遇到的問題、服務介入的時機，以及使用前後的改變，讓影片能幫助提案與討論？",
+          "sources": [
+            "文化部親子活動",
+            "活動改稿練習（CSV）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "互動體驗",
+      "body": "將原本以閱讀、觀看為主的內容，轉成使用者能探索、操作、選擇或參與的體驗。從數位典藏、政府宣導、展覽與文化內容出發，設計互動如何幫助理解、建立記憶或引發興趣。",
+      "cases": [
+        {
+          "id": "B1",
+          "title": "數位典藏主題探索",
+          "body": "某文化機構希望推廣一組古籍、老照片或文物，既有頁面主要是圖片與說明，讀者不容易理解素材之間的關係。如何選取一個主題，讓使用者透過探索、比對或選擇，逐步發現其中的細節與故事？",
+          "sources": [
+            "開放博物館",
+            "故宮文物圖像與授權範例",
+            "國家文化記憶庫"
+          ]
+        },
+        {
+          "id": "B2",
+          "title": "政府主題與政策遊戲",
+          "body": "某個宣導主題與民眾的實際判斷有關，例如職場安全、防災或生活規範，但看過說明不代表遇到情況時知道怎麼做。如何設計一段可參與的情境，讓使用者面對選擇、看見結果，並理解選擇背後的理由？",
+          "sources": [
+            "資源回收常見問答",
+            "環境部回收百科"
+          ]
+        },
+        {
+          "id": "B3",
+          "title": "場館手機與 AR 互動",
+          "body": "觀眾在展品前往往只能看標示與外觀，難以察覺細節、原貌或背後的故事。如何運用手機、掃描或 AR 等方式，讓觀眾主動觀察與參與，建立展品、所在空間與數位內容之間的連結？",
+          "sources": [
+            "Smithsonian 開放 3D 模型",
+            "故宮 Open Data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "開放資料應用",
+      "body": "從民眾日常遇到的不便出發，尋找適合的政府開放資料，整理、整合並轉化為可使用的服務原型。可採黑客松式的發想方式，思考資料如何幫助人查找、比較、判斷，或完成一件生活中的事。",
+      "cases": [
+        {
+          "id": "C1",
+          "title": "用資料改善生活查詢",
+          "body": "民眾想找附近的清運服務、公共設施或交通資訊，卻需要在不同網站查找。如何運用公開資料，做出更符合使用情境的查詢與服務原型，讓人理解資料的時間、範圍與可用的下一步？",
+          "sources": [
+            "新北市垃圾車輛位置",
+            "新北市垃圾車表定路線"
+          ]
+        },
+        {
+          "id": "C2",
+          "title": "用 GIS 看懂生活環境",
+          "body": "假設替環境部規劃網站入口，民眾希望了解所在地周邊環境，卻難以理解資料位置、時間與範圍。如何結合地圖、環境資料與互動設計，讓資訊與生活建立關係？",
+          "sources": [
+            "環境部空氣品質指標（AQI）",
+            "國土測繪中心開放圖資",
+            "圖資服務雲介接平台"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "服務創新",
+      "body": "從公司客戶的領域出發，觀察現有服務尚未滿足的需求，提出新的服務內容、流程或使用方式。讓設計師從使用者與服務機會主導發想，再用可體驗的原型，說明新服務如何被使用、能帶來什麼價值。",
+      "cases": [
+        {
+          "id": "D1",
+          "title": "從需求重新設計服務",
+          "body": "某機關按業務單位提供服務，但民眾只知道自己想完成什麼，不知道該找誰、從哪裡開始。如何從一種具體需求出發，提出能引導使用者的新服務？例如民眾想辦一場社區活動，卻不清楚服務窗口、需要準備的資訊與可行流程。",
+          "sources": [
+            "臺北市河濱公園活動申請說明",
+            "台北服務通"
+          ]
+        },
+        {
+          "id": "D2",
+          "title": "發現服務旅程的新機會",
+          "body": "客戶已有查詢、預約、活動或現場服務，但使用者在不同階段仍有未被滿足的需求。選擇一種使用者與一個具體時機，重新設計服務內容或跨管道體驗。可從到訪前、使用中、離開後等階段自行選擇切入點。",
+          "sources": [
+            "文化部展覽資訊",
+            "文化部親子活動"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "工作流程創新",
+      "body": "從日常協作、設計、製作與交付中的卡點出發，運用 AI、工具或流程調整，改善重複作業、溝通落差與檢查成本。成果可以是一個工具，也可以是一段能實際示範的新工作流程。",
+      "cases": [
+        {
+          "id": "E1",
+          "title": "讓抽象風格成為共識",
+          "body": "客戶、企劃與設計師都說「簡約、有溫度」，心中的想像卻不同。如何讓各方比較、表達偏好、辨識分歧，留下可繼續設計的共識？可以從需求釐清、參考比較、方向確認等環節挑選一個卡點。",
+          "sources": [
+            "風格訪談練習（MD）",
+            "Noto Sans TC"
+          ]
+        },
+        {
+          "id": "E2",
+          "title": "一份內容，多種交付",
+          "body": "同一份內容需要產出不同尺寸、媒介或格式，修改後常需逐一更新，也容易漏改。如何減少重工，並讓產出更容易檢查、確認與交付？選擇一段真正常見的製作流程，用虛構或公開素材示範改善前後的差異。",
+          "sources": [
+            "活動改稿練習（CSV）",
+            "文化部展覽資訊"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "創意表現",
+      "body": "以創意概念與藝術指導為核心，深入發揮視覺、字體、動態、聲音與互動的表現力。探索設計主導的網站與數位體驗，做出具有鮮明風格、細節品質與完整體驗的作品，展現設計部門可提出的新案型。",
+      "cases": [
+        {
+          "id": "F1",
+          "title": "有鮮明個性的主題網站",
+          "body": "一個展覽、文化活動或品牌，希望網站能傳達獨特個性與氛圍。如何整合構圖、字體、影像、動態與操作節奏，完成具有辨識度的網站提案？從一個完整的設計概念出發，呈現從藝術指導到實際操作的細節品質。",
+          "sources": [
+            "The Met Open Access",
+            "有日互動作品集"
+          ]
+        },
+        {
+          "id": "F2",
+          "title": "會回應觀眾的互動視覺",
+          "body": "活動或展覽希望觀眾的參與能成為作品的一部分。如何讓操作影響畫面、聲音或動態，形成有主題、美感與參與感的互動作品？可以先在手機或一般螢幕完成一個可體驗的單元。",
+          "sources": [
+            "p5.js 互動範例",
+            "Noto Sans TC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "title": "自由發揮",
+      "body": "從自己的觀察、興趣或工作經驗提出題目，說明想為誰創造什麼價值，並完成可直接體驗的作品。",
+      "cases": []
+    }
+  ],
+  "resources": {
+    "文化與典藏": [
+      {
+        "name": "開放博物館",
+        "url": "https://openmuseum.tw/",
+        "desc": "歷史影像、聲音與藏品說明，授權依個別檔案標示。"
+      },
+      {
+        "name": "故宮 Open Data",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/",
+        "desc": "書畫、器物圖像與文物說明"
+      },
+      {
+        "name": "國家文化記憶庫",
+        "url": "https://tcmb.culture.tw/",
+        "desc": "臺灣文化素材與地方故事"
+      },
+      {
+        "name": "Smithsonian Open Access",
+        "url": "https://www.si.edu/openaccess",
+        "desc": "開放館藏圖像與 3D 資源"
+      },
+      {
+        "name": "The Met Open Access",
+        "url": "https://www.metmuseum.org/hubs/open-access",
+        "desc": "開放藝術作品圖像與館藏資料"
+      }
+    ],
+    "生活與環境資料": [
+      {
+        "name": "政府資料開放平臺",
+        "url": "https://data.gov.tw/",
+        "desc": "交通、文化、設施等生活資料"
+      },
+      {
+        "name": "環境部開放資料",
+        "url": "https://data.moenv.gov.tw/",
+        "desc": "空氣品質、水質等環境資料"
+      },
+      {
+        "name": "中央氣象署開放資料",
+        "url": "https://opendata.cwa.gov.tw/",
+        "desc": "預報、觀測、雨量等氣象資料"
+      }
+    ],
+    "GIS 與地理空間": [
+      {
+        "name": "國土測繪中心開放圖資",
+        "url": "https://www.nlsc.gov.tw/cp.aspx?n=16738",
+        "desc": "行政界線、地形與土地利用資料"
+      },
+      {
+        "name": "圖資服務雲下載專區",
+        "url": "https://maps.nlsc.gov.tw/pro/download.jsp",
+        "desc": "電子地圖圖磚與地形圖下載"
+      },
+      {
+        "name": "圖資服務雲介接平台",
+        "url": "https://maps.nlsc.gov.tw/S09SOA/pro/intro.jsp",
+        "desc": "底圖、圖層與地圖服務說明"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright/en",
+        "desc": "全球道路、步道與興趣點資料"
+      }
+    ],
+    "資料集與個別藏品": [
+      {
+        "name": "文化部親子活動",
+        "url": "https://data.gov.tw/dataset/6014",
+        "desc": "活動名稱、場次、主辦單位與日期"
+      },
+      {
+        "name": "文化部展覽資訊",
+        "url": "https://data.gov.tw/dataset/6012",
+        "desc": "展覽場次、時間、地點與售票說明"
+      },
+      {
+        "name": "新北市垃圾車輛位置",
+        "url": "https://data.gov.tw/dataset/122972",
+        "desc": "出勤車輛的最近位置、路線與 GPS 定位時間。資料可能延遲。"
+      },
+      {
+        "name": "環境部空氣品質指標（AQI）",
+        "url": "https://data.moenv.gov.tw/dataset/detail/AQX_P_432",
+        "desc": "各測站的位置、AQI 與資料發布時間，數值代表該測站。"
+      },
+      {
+        "name": "Smithsonian 開放 3D 模型",
+        "url": "https://3d.si.edu/collections/openaccesshighlights/",
+        "desc": "可旋轉檢視的館藏，依模型標示選用 CC0 檔案"
+      },
+      {
+        "name": "故宮文物圖像與授權範例",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/16783?dep=U&mode=full",
+        "desc": "單件文物的說明與圖像，含不同解析度的下載與授權標示。"
+      },
+      {
+        "name": "新北市垃圾車表定路線",
+        "url": "https://data.ntpc.gov.tw/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8",
+        "desc": "清運點名稱、表定位置、時間與收運頻率"
+      }
+    ],
+    "官方說明與設計參考": [
+      {
+        "name": "環境部回收百科",
+        "url": "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES",
+        "desc": "查閱回收項目與排出方式"
+      },
+      {
+        "name": "資源回收常見問答",
+        "url": "https://recycle.moenv.gov.tw/Services/QA/5",
+        "desc": "可查證容器分類的常見問題"
+      },
+      {
+        "name": "臺北市河濱公園活動申請說明",
+        "url": "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6DBFFF0C5DB87147&sms=87415A8B9CE81B16",
+        "desc": "不同場地的使用條件、受理窗口與申辦方式。"
+      },
+      {
+        "name": "台北服務通",
+        "url": "https://service.taipei/",
+        "desc": "臺北市民的服務入口，包含場地租借。"
+      },
+      {
+        "name": "Noto Sans TC",
+        "url": "https://fonts.google.com/noto/specimen/Noto+Sans+TC",
+        "desc": "繁體中文黑體字樣與字重"
+      },
+      {
+        "name": "有日互動作品集",
+        "url": "https://expectstudio.com/projects/",
+        "desc": "互動設計公司的展演作品與專案介紹。"
+      },
+      {
+        "name": "p5.js 互動範例",
+        "url": "https://p5js.org/examples/",
+        "desc": "滑鼠繪圖、裝置移動與動畫事件的程式範例。"
+      }
+    ],
+    "工作坊練習素材": [
+      {
+        "name": "風格訪談練習（MD）",
+        "url": "data:text/markdown;charset=utf-8;base64,IyDpoqjmoLzoqKroq4fnt7Tnv5IK5bel5L2c5Z2K6Ieq6KO957Sg5p2Q44CC5Lul5LiL5aeU6KiX44CB6KeS6Imy6IiH5byV6KiA55qG54K66Jmb5qeL77yM5Y+v6Ieq6KGM5pS55a+r44CCCgrkuIDplpPnpL7ljYDmm7jlupfopoHlgZrpgLHmnKvmtLvli5XntrLnq5njgILlupfkuLvjgIHkvIHlioPlkozoqK3oqIjluKvpg73luIzmnJvpppbpoIHjgIznsKHntITjgIHmnInmuqvluqbjgI3jgIIKCnwg6KeS6ImyIHwg6Kiq6KuH5pGY5Y+lIHwg5Y+v6IO95oyH5ZCR55qE6Kit6KiI5rG65a6aIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IOW6l+S4uyB8IOaIkeaDs+iuk+esrOS4gOasoeS+hueahOS6uu+8jOaEn+imuuacieS6uuWcqOW6l+mWgOWPo+i/juaOpeOAgiB8IOmmluWxj+eahOaWh+Wtl+iqnuawo+aIluS6uueJqeimluinkiB8Cnwg5LyB5YqDIHwg5b6I5aSa5a626ZW35Zau5omL5ou/5omL5qmf44CC5pyA5aW95LiA55y85bCx55+l6YGT6YCx5YWt6YKE5pyJ5LuA6bq85rS75YuV44CCIHwg5pel5pyf5ZKM5aC05qyh55qE6LOH6KiK6aCG5bqPIHwKfCDoqK3oqIjluKsgfCDmiJHmg7PliLDnmoTmmK/mnInntJnlvLXos6rmhJ/nmoTnsbPoibLvvIzku6Xlj4rln47luILmm7jlupfnmoTmiYvlr6vmi5vniYzjgIIgfCDmnZDos6rjgIHlrZfpq5ToiIfphY3oibIgfAoK55So5ZCM5LiA5q615paH5qGI44CM6YCZ5YCL6YCx5pyr77yM5L6G5pu45bqX5Z2Q5Z2Q44CN6KO95L2c5YWp56iu5pa55ZCR44CC6KuL6Kmm55yL6ICF5oyH5Ye65pyA5oOz5L+d55WZ55qE57Sw56+A77yM5YaN6KiY5LiL5LiL5LiA54mI6KaB5L+d55WZ5oiW6Kq/5pW05LuA6bq844CCCgp8IOeUqOS+huavlOi8g+eahOe0sOevgCB8IOiqsOWBj+WlveWTquS4gOeJiO+8n+eCuuS7gOm6vO+8nyB8IOWkp+WutuaxuuWumuWmguS9leiZleeQhu+8nyB8CnwgLS0tIHwgLS0tIHwgLS0tIHwKfCB8IHwgfAo=",
+        "desc": "虛構訪談摘句、比較文案與方向紀錄表",
+        "download": "風格訪談練習.md"
+      },
+      {
+        "name": "活動改稿練習（CSV）",
+        "url": "data:text/csv;charset=utf-8;base64,6LOH5paZ5oCn6LOqLOa0u+WLlee3qOiZnyzniYjmnKws5rS75YuV5ZCN56ixLOaXpeacnyzplovlp4vmmYLplpMs5Zyw6bueLOWgseWQjeeLgOaFiwromZvmp4vnt7Tnv5Los4fmlpksVzAxLOWIneeovyzooZfljYDogbLpn7PmjqHpm4YsMjAyNy0wMy0wNiwxNDowMCzkuIDmqJPkuqTmtYHlu7Ms6ZaL5pS+5aCx5ZCNCuiZm+ani+e3tOe/kuizh+aWmSxXMDEs5pS556i/LOihl+WNgOiBsumfs+aOoembhiwyMDI3LTAzLTA2LDE0OjMwLOS6jOaok+aVmeWupCzpoY3mu7/lgJnoo5wK6Jmb5qeL57e057+S6LOH5paZLFcwMizliJ3nqL8s57SZ5LiK5bCP5YqH5aC0LDIwMjctMDMtMDcsMTA6MDAs5Lit5bqtLOmWi+aUvuWgseWQjQromZvmp4vnt7Tnv5Los4fmlpksVzAyLOaUueeovyzntJnkuIrlsI/liofloLQsMjAyNy0wMy0wNywxMDowMCzlrqTlhaflsZXlu7Ms6ZaL5pS+5aCx5ZCNCg==",
+        "desc": "兩場虛構活動的初稿與改稿，可用試算表開啟",
+        "download": "活動改稿練習.csv"
+      }
+    ]
+  }
+};
+
+</script>
+<script>
+'use strict';
+
+function makeKineticCover(canvas, slider, output) {
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const units = { width: 900, height: 574 };
+  const ink = '#20231e';
+  const ivory = '#fff2d2';
+  const face = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  let composition = Number(slider.value);
+  let intro = 0;
+  let frame = 0;
+  let startedAt;
+  let introduced = false;
+
+  // A tile of ink specks gives the flat colours a paper surface at any size.
+  const paper = document.createElement('canvas');
+  paper.width = paper.height = 128;
+  const texture = paper.getContext('2d');
+  let seed = 41;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let n = 0; n < 2900; n++) {
+    texture.fillStyle = n % 2 ? 'rgba(32,35,30,.12)' : 'rgba(255,248,218,.17)';
+    texture.fillRect(random() * 128, random() * 128, 1, 1);
+  }
+  const grain = ctx.createPattern(paper, 'repeat');
+
+  function draw() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(width * pixelRatio);
+    const h = Math.round(height * pixelRatio);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    ctx.setTransform(w / units.width, 0, 0, h / units.height, 0, 0);
+    const phase = (composition - 50) / 50 + intro;
+    ctx.fillStyle = '#ea5939';
+    ctx.fillRect(0, 0, units.width, units.height);
+
+    // Offset the curves along both edges so the parallel lines fold into a band.
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.4;
+    for (let line = 0; line < 54; line++) {
+      const t = line / 53;
+      ctx.beginPath();
+      ctx.moveTo(640 + t * 220 + phase * 35, -12);
+      ctx.bezierCurveTo(535 + t * 245 + phase * 34, 150 + t * 17,
+                        935 - t * 240, 203 + t * 77 + phase * 50,
+                        610 - t * 138 + phase * 32, 295 + t * 9);
+      ctx.bezierCurveTo(310 - t * 52, 388 + t * 105 - phase * 36,
+                        379 - t * 205, 458 - t * 25,
+                        218 - t * 245 - phase * 55, 598);
+      ctx.stroke();
+    }
+
+    function word(text, x, y, size, stretch, slant) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.transform(stretch, 0, slant, 1, 0, 0);
+      ctx.fillStyle = ivory;
+      ctx.font = '900 ' + size + 'px ' + face;
+      ctx.textBaseline = 'ideographic';
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    }
+    word('主題', 26 + phase * 10, 261 + phase * 12, 234, 1.035 - phase * .04, -.065 + phase * .075);
+    word('選題', 402 + phase * 22, 543 - phase * 16, 220, 1.02 - phase * .045, -.085 - phase * .065);
+
+    ctx.save();
+    ctx.translate(291 + phase * 23, 325 - phase * 12);
+    ctx.rotate(-.14 + phase * .18);
+    ctx.fillStyle = ink;
+    ctx.fillRect(-44, -42, 88, 84);
+    ctx.fillStyle = ivory;
+    ctx.font = '750 64px ' + face;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('與', 0, 0);
+    ctx.restore();
+
+    ctx.fillStyle = grain;
+    ctx.fillRect(0, 0, units.width, units.height);
+  }
+
+  function stopIntro() {
+    cancelAnimationFrame(frame);
+    intro = 0;
+  }
+  function setComposition(value) {
+    stopIntro();
+    composition = Math.round(Math.max(0, Math.min(100, value)));
+    slider.value = String(composition);
+    output.value = composition + '%';
+    draw();
+  }
+  function fromPointer(event) {
+    const bounds = canvas.getBoundingClientRect();
+    setComposition(100 * (event.clientX - bounds.left) / bounds.width);
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) return;
+    canvas.setPointerCapture(event.pointerId);
+    fromPointer(event);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (event.isPrimary && (event.pointerType === 'mouse' || canvas.hasPointerCapture(event.pointerId))) fromPointer(event);
+  });
+  slider.addEventListener('input', () => setComposition(Number(slider.value)));
+  reducedMotion.addEventListener('change', () => { stopIntro(); draw(); });
+  new ResizeObserver(draw).observe(canvas);
+
+  function animate(time) {
+    startedAt ??= time;
+    const progress = Math.min(1, (time - startedAt) / 2000);
+    intro = .52 * Math.sin(Math.PI * progress) * (1 - progress);
+    draw();
+    if (progress < 1 && canvas.clientWidth) frame = requestAnimationFrame(animate);
+  }
+  return {
+    reveal() {
+      draw();
+      if (!introduced && !reducedMotion.matches) frame = requestAnimationFrame(animate);
+      introduced = true;
+    }
+  };
+}
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { topics, resources } = workshop;
+const sourceByName = new Map(Object.values(resources).flat().map(item => [item.name, item]));
+const kineticCover = makeKineticCover($('poster-art'), $('composition'), $('composition-value'));
+const sheet = $('sheet');
+function makeButton(label, action) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.addEventListener('click',action);
+  return button;
+}
+function topicBy(id) { return topics.find(topic => topic.id === id); }
+function showSheet(title, contents) {
+  $('sheet-title').textContent = title;
+  $('sheet-body').replaceChildren(contents);
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+function heading(text) {
+  const h = document.createElement('h3');
+  h.textContent = text;
+  return h;
+}
+function paragraph(text) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  return p;
+}
+function sourceLink(item) {
+  const a = document.createElement('a');
+  a.href = item.url;
+  if (item.download) {
+    a.download = item.download;
+    a.textContent = '下載 ' + item.name + ' ↓';
+  } else {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = item.name + ' ↗';
+  }
+  return a;
+}
+function readingLabel(text) {
+  const label = document.createElement('h4');
+  label.className = 'reading-label';
+  label.textContent = text;
+  return label;
+}
+function resourceCards(refs) {
+  const list = document.createElement('ul');
+  list.className = 'resource-cards';
+  for (const name of refs) {
+    const source = sourceByName.get(name);
+    const li = document.createElement('li');
+    li.append(sourceLink(source), paragraph(source.desc));
+    list.append(li);
+  }
+  return list;
+}
+function caseContent(item) {
+  const frag = document.createDocumentFragment();
+  const situation = paragraph(item.body);
+  situation.className = 'situation';
+  frag.append(situation, readingLabel('相關素材與開放資料'), resourceCards(item.sources));
+  return frag;
+}
+function showIndex() {
+  const frag=document.createDocumentFragment();
+  topics.filter(topic => topic.cases.length).forEach(topic => {
+    frag.append(heading(topic.id+'　'+topic.title));
+    topic.cases.forEach(item => {
+      const details=document.createElement('details'), summary=document.createElement('summary');
+      summary.textContent=item.id+'　'+item.title;
+      const open = makeButton('前往主題頁 →', () => {
+        sheet.close();
+        navigate(item.id);
+      });
+      open.className = 'jump-action';
+      details.append(summary, caseContent(item), open);
+      frag.append(details);
+    });
+  });
+  showSheet('全部 13 個情境',frag);
+}
+function showSources() {
+  const frag=document.createDocumentFragment();
+  Object.entries(resources).forEach(([name,items]) => {
+    frag.append(heading(name)); const list=document.createElement('ul');
+    items.forEach(item => {const li=document.createElement('li');li.append(sourceLink(item),'　'+item.desc);list.append(li);});frag.append(list);
+  });
+  frag.append(paragraph('選用圖像、字型或模型時，請保留來源並確認單件素材的授權。官方說明與設計案例供查證、觀摩。使用資料集時請註明更新日期與模擬範圍。'));
+  showSheet('素材與開放資料',frag);
+}
+let currentTopic = '';
+const freeSources = ['開放博物館', '政府資料開放平臺'];
+function navigate(key) {
+  if (key === location.hash.slice(1)) {
+    renderRoute(true);
+  } else {
+    location.hash = key;
+  }
+}
+function renderReader(item) {
+  const title = document.createElement('h3');
+  title.id = 'task-title';
+  title.tabIndex = -1;
+  title.textContent = item.id + '　' + item.title;
+  $('task-reader').replaceChildren(title, caseContent(item));
+  for (const button of $('task-nav').querySelectorAll('[data-case]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.case === item.id));
+  }
+}
+function selectTopic(topic, item, focus) {
+  const changed = currentTopic !== topic.id;
+  if (changed) {
+    currentTopic = topic.id;
+    $('cover').hidden = true;
+    $('topic-content').hidden = false;
+    $('return-cover').hidden = false;
+    for (const button of $('topics').children) {
+      const selected = button.dataset.id === topic.id;
+      button.setAttribute('aria-pressed',String(selected));
+      button.lastElementChild.textContent = selected ? '→' : '↗';
+    }
+    $('exhibit-kind').textContent = '主題指南';
+    $('chapter-title').textContent = topic.id + '　' + topic.title;
+    $('chapter-intro').textContent = topic.body;
+    $('task-reader').hidden = !item;
+    $('task-nav').hidden = !item;
+    $('free-sources').hidden = Boolean(item);
+    if (item) {
+      const list = document.createElement('div');
+      list.className = 'task-choices';
+      for (const task of topic.cases) {
+        const button = makeButton(task.id + '　' + task.title, () => navigate(task.id));
+        button.dataset.case = task.id;
+        button.setAttribute('aria-controls','task-reader');
+        list.append(button);
+      }
+      const guide = document.createElement('div');
+      guide.className = 'tasks-head';
+      guide.append(readingLabel('子任務'));
+      $('task-nav').replaceChildren(guide,list);
+    } else {
+      $('free-links').replaceChildren(resourceCards(freeSources),makeButton('瀏覽全部素材與資料 ↗',showSources));
+    }
+  }
+  if (item) renderReader(item);
+  if (focus) {
+    const target = item && !changed ? $('task-title') : $('chapter-title');
+    target.focus({preventScroll:true});
+    if (changed || target.getBoundingClientRect().top < 0) {
+      (changed ? $('exhibit') : target).scrollIntoView({block:'start'});
+    }
+  }
+}
+topics.forEach(topic=>{
+  const b=makeButton('',()=>navigate(topic.id));
+  b.className='topic';b.dataset.id=topic.id;b.setAttribute('aria-controls','exhibit');
+  b.innerHTML='<span class="key"></span><strong></strong><span class="arrow" aria-hidden="true"></span>';
+  b.firstElementChild.textContent=topic.id;b.children[1].textContent=topic.title;$('topics').append(b);
+});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',b.dataset.open==='all'?showIndex:showSources));
+$('close').addEventListener('click',()=>sheet.close());
+sheet.addEventListener('click',event=>{
+  const r=sheet.getBoundingClientRect();
+  if(event.target===sheet&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))sheet.close();
+});
+function showCover() {
+  currentTopic = '';
+  $('topic-content').hidden=true;
+  $('cover').hidden=false;
+  $('return-cover').hidden=true;
+  $('exhibit-kind').textContent='互動海報';
+  for(const button of $('topics').children) {
+    button.setAttribute('aria-pressed','false');
+    button.lastElementChild.textContent='↗';
+  }
+  kineticCover.reveal();
+}
+function renderRoute(focus = false) {
+  const key = location.hash.slice(1).toUpperCase();
+  const topic = topicBy(key.charAt(0));
+  const item = topic?.cases.find(task => task.id === key);
+  if (topic && (topic.id === key || item)) {
+    selectTopic(topic, item || topic.cases[0], focus);
+  } else {
+    showCover();
+    if (focus) {
+      $('composition').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+  }
+}
+$('return-cover').addEventListener('click', () => navigate(''));
+window.addEventListener('hashchange', () => renderRoute(true));
+renderRoute();
+
+</script>
+</body></html>

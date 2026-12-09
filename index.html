@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>設計中心 AI 工作坊</title>
+<meta name="claude:search" content="設計中心 AI 工作坊活動網頁：活動目的、A 到 G 七大主題與選題網頁連結、作品形式、繳交項目、甘特圖時程、資格檢核、初審與決審評分、獎金、尾牙當天流程、資源與規範，以及參考網站與 GitHub 專案清單。可切換簡報模式於說明會播放。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0A4579;--main:#0156A2;--mid:#0165E0;--light:#1CB6FE;--green:#11DDDD;
+  --ink:#1B2329;--muted:#3A444C;--soft:#6B7780;--pale:#EEF5FC;--cell:#F1F6FC;--line:#C9DCEE;--fline:#E3E5E8;
+  --g-group:linear-gradient(160deg,#0A4579 0%,#0156A2 45%,#1CB6FE 100%);
+  --g-sub:linear-gradient(135deg,#0165E0 0%,#1CB6FE 55%,#11DDDD 100%);
+  --g-soft:linear-gradient(180deg,#F6FAFE 0%,#EAF3FC 100%);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font:"Gantari","Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--main)}
+img{display:block}
+h1,h2,h3,h4{font-family:var(--font);margin:0;line-height:1.3}
+.num,.en{font-family:"Gantari",sans-serif}
+
+/* ---------- top ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:40;background:var(--g-sub);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.top{position:sticky;top:0;z-index:30;height:68px;display:flex;align-items:center;gap:28px;padding:0 40px;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--fline),0 8px 24px rgba(10,69,121,.06)}
+.top .logo{width:132px;height:36px;object-fit:contain;flex:none}
+.top nav{position:relative;display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{position:relative;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:8px 11px;border-radius:999px;transition:color .25s}
+.top nav a:hover{color:var(--main)}
+.top nav a.on{color:#fff}
+.navpill{position:absolute;top:0;height:100%;border-radius:999px;background:var(--main);z-index:-1;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:0}
+.btn{position:relative;overflow:hidden;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;background:var(--deep);color:#fff;padding:10px 20px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,background .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{background:var(--main)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+
+/* ---------- sections ---------- */
+.sec{position:relative;font-size:17px;padding:6.5em 0}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 40px}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3em;align-items:end;margin-bottom:2.8em}
+.idx{display:flex;align-items:center;gap:.8em;font-family:"Gantari",sans-serif;font-weight:700;font-size:.82em;letter-spacing:.16em;color:var(--mid);text-transform:uppercase}
+.idx b{font-size:1.25em;letter-spacing:0;color:var(--light)}
+.idx i{display:block;width:2.4em;height:3px;border-radius:3px;background:var(--g-sub)}
+.sec h2{font-size:2.6em;font-weight:900;color:var(--deep);margin:.25em 0 0;letter-spacing:.01em}
+.lead{font-size:1.12em;color:var(--muted);margin:0}
+.sec h2:has(.hdate){display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 .6em}
+.hdate{display:inline-block;font-family:"Gantari","Noto Sans TC",sans-serif;font-size:.46em;line-height:1.2;font-weight:700;color:var(--mid);letter-spacing:.02em;padding:.3em .85em;border-radius:999px;background:rgba(28,182,254,.14);margin-bottom:.3em}
+.sec p{margin:0 0 1em}
+.note{font-size:.92em;color:var(--soft)}
+.tint{background:var(--g-soft)}
+.dashes{position:absolute;pointer-events:none;overflow:hidden}
+.dashes svg{width:100%;height:100%}
+
+/* hero */
+.hero{font-size:17px;position:relative;overflow:hidden;color:#fff;background:var(--deep);padding:7em 0 6em;min-height:640px;display:flex;align-items:center}
+.hero .planes{position:absolute;inset:-4%;background:url(assets/graphic.jpg) right bottom/cover no-repeat;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(-2.5%,-1.5%,0) scale(1.07)}}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(28,182,254,.22),transparent 60%);transition:background .2s}
+.hero .dashes{right:-2%;top:6%;width:46%;height:70%;opacity:.9}
+.hero .wrap{z-index:1;width:100%}
+.hero .rev{width:180px;height:49px;object-fit:contain;margin-bottom:3em}
+.hero .idx{color:var(--light)}
+.hero h1{font-size:4em;font-weight:900;margin:.3em 0 .3em;letter-spacing:.02em}
+.hero h1 span{background:linear-gradient(90deg,#fff 0%,#fff 40%,#9fe6ff 70%,#11DDDD 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:1.3em;max-width:28em;opacity:.92;margin:0 0 1.8em}
+.chip{display:inline-flex;align-items:center;gap:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.45em 1.1em;font-size:.95em;margin-bottom:2.4em}
+.chip b{font-family:"Gantari",sans-serif;font-size:1.25em;color:var(--green)}
+.chip .dot{width:.55em;height:.55em;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(17,221,221,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 .7em rgba(17,221,221,0)}100%{box-shadow:0 0 0 0 rgba(17,221,221,0)}}
+.keydates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em;max-width:58em}
+.keydates div{padding:1em 1.2em;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .3s,transform .3s var(--ease)}
+.keydates div:hover{background:rgba(255,255,255,.16);transform:translateY(-4px)}
+.keydates b{display:block;font-family:"Gantari",sans-serif;font-size:1.65em;font-weight:900;line-height:1.2}
+.keydates span{font-size:.88em;opacity:.85}
+
+/* purpose */
+.factors{list-style:none;padding:0;margin:0 0 2.4em;display:flex;flex-wrap:wrap;gap:.8em}
+.factors li{display:flex;align-items:center;gap:.7em;padding:.7em 1.4em .7em .7em;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--deep);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.factors li:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 24px rgba(1,86,162,.12);border-color:var(--light)}
+.factors b{display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--g-sub);color:#fff;font-family:"Gantari",sans-serif;font-size:.95em}
+.statement{font-size:1.3em;font-weight:700;color:var(--deep);border-left:4px solid var(--light);padding-left:1em;margin:0 0 2.4em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em}
+.card{position:relative;background:#fff;border-radius:18px;padding:1.6em 1.7em;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(10,69,121,.10);border-color:transparent}
+.card h3{font-size:1.15em;color:var(--deep);margin-bottom:.5em}
+.card p{margin:0}
+.card .big{font-family:"Gantari",sans-serif;font-weight:900;font-size:2.6em;line-height:1;background:var(--g-sub);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.25em;display:inline-block}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2em}
+.theme{position:relative;overflow:hidden;background:#fff;border-radius:18px;padding:1.4em 1.4em 1.2em;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s,border-color .4s}
+.theme::before{content:"";position:absolute;left:0;top:0;height:5px;width:36%;background:var(--g-sub);border-radius:0 0 5px 0;transition:width .5s var(--ease)}
+.theme:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(10,69,121,.14);border-color:transparent}
+.theme:hover::before{width:100%}
+.theme .lt{font-family:"Gantari",sans-serif;font-size:3em;font-weight:900;line-height:1;color:var(--light);transition:transform .45s var(--ease),color .3s;transform-origin:left bottom;display:inline-block}
+.theme:hover .lt{transform:scale(1.12) translateY(-2px);color:var(--mid)}
+.theme h3{font-size:1.18em;color:var(--deep);margin:.35em 0 .45em}
+.theme p{font-size:.88em;color:var(--muted);margin:0 0 .9em;flex:1}
+.theme ul{list-style:none;padding:.8em 0 0;margin:0;border-top:1px dashed var(--line);font-size:.86em}
+.theme li{padding:.18em 0;transition:transform .25s}
+.theme li:hover{transform:translateX(4px)}
+.theme li b{font-family:"Gantari",sans-serif;color:var(--mid);margin-right:.45em}
+.theme.g{background:var(--g-group);border-color:transparent;color:#fff}
+.theme.g h3,.theme.g p{color:#fff}
+.theme.g .lt{color:var(--green)}
+.theme.g::before{background:var(--green)}
+.theme.links{background:var(--deep);border-color:transparent;color:#fff}
+.theme.links h3{color:#fff}.theme.links p{color:rgba(255,255,255,.8);flex:0}
+.theme.links::before{display:none}
+.pick{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:rgba(255,255,255,.1);border-radius:10px;padding:.55em .9em;margin-top:.45em;color:#fff;transition:background .25s,transform .25s}
+.pick:hover{background:rgba(255,255,255,.2);transform:translateX(4px)}
+.pick b{font-family:"Gantari",sans-serif}
+.pick span{font-size:.8em;opacity:.8}
+.pick i{font-style:normal;transition:transform .25s}
+.pick:hover i{transform:translate(3px,-3px)}
+
+/* formats */
+.band{position:relative;overflow:hidden;background:var(--g-group);color:#fff;padding:1.5em 2em;border-radius:18px;display:flex;gap:1.6em;align-items:center;flex-wrap:wrap;margin-top:1.8em}
+.band b{font-size:1.2em}
+.band .dashes{right:-3%;top:-40%;width:40%;height:180%;opacity:.55}
+
+/* submit */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;position:relative}
+.flow::before{content:"";position:absolute;left:2.2em;right:2.2em;top:2.2em;height:3px;background:var(--line);border-radius:3px}
+.flow::after{content:"";position:absolute;left:2.2em;right:2.2em;top:2.2em;height:3px;background:var(--g-sub);border-radius:3px;transform-origin:left;transform:scaleX(var(--fp,1));transition:transform 1.4s var(--ease) .2s}
+.js .flow:not(.in){--fp:0}
+.step{position:relative;z-index:1}
+.step .badge{width:4.4em;height:4.4em;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--main);font-family:"Gantari",sans-serif;font-weight:900;font-size:1em;color:var(--main);margin-bottom:1em;transition:background .3s,color .3s,transform .3s var(--ease)}
+.step:hover .badge{background:var(--main);color:#fff;transform:scale(1.06)}
+.step .d{font-family:"Gantari",sans-serif;font-weight:900;color:var(--deep);font-size:1.15em}
+.step h3{font-size:1.08em;margin:.15em 0 .6em;color:var(--mid)}
+.step ol{margin:.4em 0 0;padding-left:1.3em}
+.step li{margin:.3em 0}
+
+/* gantt */
+.gantt{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.g-row{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:center;min-height:3em;border-bottom:1px solid var(--line);transition:background .25s}
+.g-row:last-child{border-bottom:0}
+.g-row:not(.g-head):hover{background:var(--cell)}
+.g-label{padding:.4em 1.2em;font-weight:700;color:var(--deep);font-size:.95em}
+.g-track{position:relative;height:3em;margin-right:1.4em}
+.g-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.g-head{background:var(--main);color:#fff;min-height:2.8em}
+.g-head .g-label{color:#fff}
+.g-head .g-track{height:2.8em}
+.g-tick{position:absolute;top:50%;transform:translate(-50%,-50%);font-family:"Gantari",sans-serif;font-weight:700;font-size:.9em;white-space:nowrap}
+.g-tick.first{transform:translate(0,-50%)}.g-tick.last{transform:translate(-100%,-50%)}
+.bar{position:absolute;top:50%;height:1.2em;margin-top:-.6em;border-radius:999px;background:var(--main);transform-origin:left;transform:scaleX(var(--bp,1));transition:transform .9s var(--ease),filter .25s;transition-delay:calc(.15s + var(--d,0) * 110ms)}
+.bar.pt{min-width:1.2em}
+.bar.long{background:var(--g-sub)}
+.bar.light{background:var(--light)}
+.bar.deep{background:var(--deep)}
+.js .gantt:not(.in) .bar{--bp:0}
+.g-row:hover .bar{filter:brightness(1.12) drop-shadow(0 4px 8px rgba(1,86,162,.3))}
+.bar .tip{position:absolute;left:50%;bottom:calc(100% + .55em);transform:translate(-50%,4px);background:var(--deep);color:#fff;font-size:.78em;padding:.3em .7em;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.g-row:hover .bar .tip{opacity:1;transform:translate(-50%,0)}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:#FB8257;z-index:2}
+.g-today span{position:absolute;top:.2em;left:.4em;font-size:.72em;font-weight:700;color:#FB8257;white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2em;margin-top:1.6em}
+.keys div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1em 1.2em;transition:transform .3s var(--ease),border-color .3s}
+.keys div:hover{transform:translateY(-4px);border-color:var(--light)}
+.keys b{display:block;font-family:"Gantari",sans-serif;color:var(--mid);font-size:.95em}
+.keys span{font-size:1.2em;font-weight:900;color:var(--deep)}
+
+/* review */
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;margin-bottom:2.2em}
+.stages div{position:relative;border-radius:16px;padding:1.2em 1.5em;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(10,69,121,.06);transition:background .3s,color .3s,transform .3s var(--ease),border-color .3s}
+.stages div:not(.on):hover{transform:translateY(-3px);border-color:var(--light)}
+.stages div:not(.on) b{color:var(--deep)}
+.stages div:not(.on) span{color:var(--muted);opacity:1}
+.stages div.on{border-color:transparent}
+.stages div.on{background:var(--g-group);color:#fff}
+.stages b{display:block;font-size:1.2em}
+.stages b em{font-style:normal;font-family:"Gantari",sans-serif;margin-right:.5em;color:var(--light)}
+.stages span{font-size:.9em;opacity:.85}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4em;align-items:start}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:.65em 0 .65em 2em;border-bottom:1px solid var(--line);position:relative}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{content:"";position:absolute;left:0;top:.95em;width:1.25em;height:1.25em;border-radius:50%;background:var(--pale);transition:background .3s}
+.checklist li::after{content:"";position:absolute;left:.38em;top:1.22em;width:.5em;height:.28em;border-left:2.5px solid var(--main);border-bottom:2.5px solid var(--main);transform:rotate(-45deg) scale(var(--ck,1));transform-origin:center;transition:transform .35s var(--ease);transition-delay:calc(.2s + var(--d,0) * 120ms)}
+.js .checklist:not(.in) li::after{--ck:0}
+.checklist li:hover::before{background:#d6e9fb}
+.callout{border-radius:18px;padding:1.6em 1.7em;background:var(--g-sub);color:#fff}
+.callout h3{font-size:1.15em;margin-bottom:.5em}
+.callout p{margin:0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95em;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th{background:var(--main);color:#fff;text-align:left;font-weight:700;padding:.75em 1em}
+td{padding:.75em 1em;border-bottom:1px solid var(--line);vertical-align:top;transition:background .2s}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--cell)}
+td.num,th.num{text-align:right;white-space:nowrap;font-family:"Gantari",sans-serif;font-variant-numeric:tabular-nums}
+td.t{white-space:nowrap;font-weight:700;color:var(--deep)}
+.chipc{display:inline-block;width:.45em;height:1.4em;border-radius:3px;vertical-align:-.3em;margin-right:.6em}
+.donutbox{background:var(--cell);border-radius:18px;padding:.6em;display:flex;justify-content:center}
+.donut2{width:100%;max-width:30em;height:auto;overflow:visible}
+.donut2 .lab{font:700 22px "Noto Sans TC",sans-serif;transition:opacity .4s;transition-delay:calc(.6s + var(--d,0) * 180ms)}
+.donut2 .c1{font:700 22px "Noto Sans TC",sans-serif;fill:var(--mid)}
+.donut2 .c2{font:900 52px "Gantari",sans-serif;fill:var(--deep)}
+.donut2 .seg{transition:stroke-width .25s,opacity .5s;transition-delay:0s,calc(.15s + var(--d,0) * 180ms);cursor:default}
+.donut2 .seg:hover{stroke-width:58}
+.js .donut2:not(.in) .seg,.js .donut2:not(.in) .lab{opacity:0}
+.donut-wrap{display:flex;gap:1.6em;align-items:center}
+@property --a{syntax:"<angle>";inherits:false;initial-value:360deg}
+.donut{position:relative;width:12em;height:12em;flex:none;border-radius:50%;
+  background:conic-gradient(var(--deep) 0 25%,var(--main) 25% 50%,var(--mid) 50% 70%,var(--light) 70% 85%,var(--green) 85% 100%);
+  -webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%)}
+.donut::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(transparent var(--a),#fff 0);transition:--a 1.4s cubic-bezier(.4,.1,.2,1) .2s}
+.js .donut:not(.in)::after{--a:0deg}
+.legend{list-style:none;margin:0;padding:0;flex:1;font-size:.92em}
+.legend li{display:grid;grid-template-columns:1em 1fr auto;gap:.6em;align-items:center;padding:.4em .3em;border-bottom:1px solid var(--line);border-radius:6px;transition:background .2s,opacity .4s;transition-delay:0s,calc(.4s + var(--d,0) * 160ms)}
+.legend li:last-child{border-bottom:0}
+.legend li:hover{background:var(--cell)}
+.legend i{width:1em;height:1em;border-radius:4px}
+.legend b{font-family:"Gantari",sans-serif;color:var(--deep)}
+.js .donut:not(.in) + .legend li{opacity:.15}
+.oneline{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap;border-radius:18px;padding:1em 1.6em;background:var(--pale);margin-bottom:1.6em}
+.oneline .seg{display:flex;align-items:center;gap:.7em;color:var(--muted)}
+.oneline .seg b{font-family:"Gantari",sans-serif;font-size:2.6em;font-weight:900;line-height:1;background:var(--g-sub);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.oneline .seg b small{font-size:.36em;color:var(--mid);-webkit-text-fill-color:var(--mid);margin-left:.15em}
+.oneline .plus{font-size:1.6em;font-weight:700;color:var(--light)}
+.oneline .total{margin-left:auto;padding:.35em 1em;border-radius:999px;background:var(--main);color:#fff;font-weight:700;white-space:nowrap}
+.oneline .total b{font-family:"Gantari",sans-serif;font-size:1.2em}
+.bigsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em;margin-bottom:1.6em}
+.bigsplit div{border-radius:18px;padding:1.3em 1.6em;background:var(--pale);display:flex;align-items:center;gap:1.2em}
+.bigsplit b{font-family:"Gantari",sans-serif;font-size:3.4em;font-weight:900;line-height:1;background:var(--g-sub);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigsplit b small{font-size:.32em;color:var(--mid);-webkit-text-fill-color:var(--mid);margin-left:.15em}
+.bigsplit span{color:var(--muted)}
+
+/* prize */
+.prize{color:#fff;background:var(--deep);overflow:hidden}
+.prize .bg{position:absolute;inset:0;background:var(--g-group);opacity:.9}
+.prize .dashes{left:-6%;bottom:-10%;width:42%;height:80%;opacity:.5}
+.prize h2,.prize .idx{color:#fff}
+.prize .lead{color:rgba(255,255,255,.88)}
+.podium{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1em;margin-bottom:2em;align-items:end}
+.podium div{border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:1.1em 1.2em;transition:transform .35s var(--ease),background .3s}
+.podium div:hover{transform:translateY(-6px);background:rgba(255,255,255,.18)}
+.podium div:nth-child(1){padding-top:2.2em;background:rgba(17,221,221,.18);border-color:rgba(17,221,221,.5)}
+.podium div:nth-child(2){padding-top:1.6em}
+.podium div:nth-child(3){padding-top:1.3em}
+.podium span{font-size:.85em;opacity:.85}
+.podium b{display:block;font-family:"Gantari",sans-serif;font-size:1.9em;font-weight:900;font-variant-numeric:tabular-nums}
+.podium div:nth-child(1) b{font-size:2.3em;color:var(--green)}
+.prize table{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.prize th{background:rgba(255,255,255,.14)}
+.prize td{border-bottom-color:rgba(255,255,255,.15)}
+.prize tbody tr:hover td{background:rgba(255,255,255,.08)}
+.prize .checklist li{border-bottom-color:rgba(255,255,255,.18)}
+.prize .checklist li::before{background:rgba(255,255,255,.15)}
+.prize .checklist li::after{border-color:var(--green)}
+
+/* day schedule */
+.sched{display:flex;flex-direction:column;gap:.6em}
+.slot{display:grid;grid-template-columns:9.5em 4.5em minmax(0,1fr);gap:1em;align-items:center;padding:.65em 1.1em;border-radius:14px;background:#fff;border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.slot:hover{transform:translateX(6px);border-color:var(--light);box-shadow:0 10px 24px rgba(10,69,121,.08)}
+.slot .t{font-family:"Gantari",sans-serif;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+.slot .m{font-family:"Gantari",sans-serif;color:var(--mid);text-align:right;font-weight:700}
+.slot .c{position:relative}
+.slot .c i{display:block;height:6px;border-radius:6px;background:var(--g-sub);margin-top:.4em;width:calc(var(--w) * 1%);transform-origin:left;transform:scaleX(var(--sp,1));transition:transform .9s var(--ease);transition-delay:calc(.15s + var(--d,0) * 100ms)}
+.js .sched:not(.in) .slot .c i{--sp:0}
+.slot.hot{background:var(--pale);border-color:var(--light)}
+
+/* refs */
+.filters{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:1.6em}
+.filters button{font:inherit;font-size:.9em;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.4em 1em;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.filters button:hover{border-color:var(--light);color:var(--main)}
+.filters button:active{transform:scale(.95)}
+.filters button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.filters button span{font-family:"Gantari",sans-serif;opacity:.7;margin-left:.3em}
+.refgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.ref{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1em 1.2em;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,opacity .3s}
+.ref:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,69,121,.1);border-color:transparent}
+.ref .cat{font-size:.72em;font-weight:700;color:var(--mid);letter-spacing:.05em}
+.ref h3{display:flex;justify-content:space-between;gap:.6em;font-size:1.02em;color:var(--deep);margin:.2em 0 .1em}
+.ref h3 i{font-style:normal;color:var(--light);transition:transform .25s}
+.ref:hover h3 i{transform:translate(3px,-3px)}
+.ref .src{font-family:"Gantari",sans-serif;font-size:.78em;color:var(--soft);word-break:break-all}
+.ref p{margin:.45em 0 0;font-size:.88em;color:var(--muted)}
+.ref.gh .cat::after{content:"GitHub";margin-left:.6em;padding:.05em .5em;border-radius:999px;background:var(--deep);color:#fff;font-family:"Gantari",sans-serif}
+.ref[hidden]{display:none}
+
+/* end + footer */
+.end{color:#fff;background:var(--g-group);overflow:hidden;text-align:left}
+.end .dashes{right:-4%;top:-10%;width:55%;height:120%;opacity:.6}
+.end h2{color:#fff;font-size:3.2em}
+.end .rev{width:180px;height:49px;object-fit:contain;margin-bottom:2.4em}
+.foot{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:28px 40px 40px}
+.foot i{flex:1;height:1px;background:var(--fline)}
+.foot img{width:104px;height:28px;object-fit:contain}
+.totop{position:fixed;right:24px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--main);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(1,86,162,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--mid);transform:translateY(-3px)}
+.totop svg{width:20px;height:20px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.js .rv.in{opacity:1;transform:none}
+.dash-anim line{animation:flow var(--dur,7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes flow{from{transform:translate(-60px,60px)}to{transform:translate(60px,-60px)}}
+
+/* ---------- presentation mode ---------- */
+#deck{position:fixed;inset:0;z-index:100;background:#0b1520;display:none}
+body.present{overflow:hidden}
+body.present #deck{display:block}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
+#slot{position:absolute;inset:0;overflow:auto}
+#slot .sec{font-size:25px;padding:80px 0 110px;min-height:1080px}
+#slot .wrap{max-width:none;padding:0 128px}
+#slot .hero,#slot .end{display:flex;align-items:center;padding:0}
+#slot [data-dense]{font-size:20px;padding-top:60px}
+#slot .head{margin-bottom:1.6em}
+#stage .fline{position:absolute;left:128px;right:216px;top:1046px;height:2px;background:var(--fline);pointer-events:none}
+#stage .flogo{position:absolute;left:1736px;top:1030px;width:104px;height:32px;object-fit:contain;pointer-events:none}
+#stage.cover .fline,#stage.cover .flogo{display:none}
+#slot.enter .sec{animation:slideIn .55s var(--ease)}
+#slot.back .sec{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.deckbar{position:absolute;right:16px;bottom:14px;display:flex;gap:6px;align-items:center;color:#cfd8e1;font-size:13px;z-index:2}
+.deckbar button{font:inherit;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.deckbar button:hover{background:rgba(255,255,255,.25)}
+
+@media (max-width:960px){
+  .top{padding:0 16px;gap:12px}.top .logo{width:104px}
+  .wrap{padding:0 20px}
+  .sec{font-size:16px;padding:4em 0}
+  .hero{min-height:0}.hero h1{font-size:2.6em}.hero .dashes{display:none}
+  .head,.keydates,.three,.themes,.flow,.stages,.two,.podium,.bigsplit,.refgrid,.keys{grid-template-columns:minmax(0,1fr)}
+  .keydates,.keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow::before,.flow::after{display:none}
+  .g-row{grid-template-columns:8.5em minmax(0,1fr)}
+  .g-label{font-size:.8em;padding:.4em .6em}
+  .slot{grid-template-columns:1fr auto}.slot .c{grid-column:1/-1}
+  .donut-wrap{flex-direction:column;align-items:stretch}.donut{margin:0 auto}
+  .table-scroll{overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .planes,.chip .dot,.dash-anim line{animation:none}
+  .js .rv,.js .rv.in{opacity:1;transform:none;transition:none}
+  .js .flow:not(.in){--fp:1}.js .gantt:not(.in) .bar{--bp:1}.js .checklist:not(.in) li::after{--ck:1}
+  .js .donut:not(.in)::after{--a:360deg}.js .donut:not(.in) + .legend li{opacity:1}
+  .js .donut2:not(.in) .seg,.js .donut2:not(.in) .lab{opacity:1}
+  .js .sched:not(.in) .slot .c i{--sp:1}
+  *{transition-duration:.01ms!important}
+  #slot.enter .sec{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <img class="logo" src="assets/hyweb-color.png" alt="HYweb 凌網">
+  <nav aria-label="頁內導覽">
+    <span class="navpill" aria-hidden="true"></span>
+    <a href="#purpose">目的</a><a href="#themes">主題與選題</a><a href="#formats">作品形式</a><a href="#submit">繳交</a><a href="#timeline">時程</a><a href="#check">評審</a><a href="#prize">獎金</a><a href="#day">決賽流程</a><a href="#rules">規範</a><a href="#refs">參考資料</a>
+  </nav>
+  <button class="btn" type="button" id="presentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>簡報模式</button>
+</header>
+
+<main>
+
+<section class="sec hero" id="home" data-slide data-cover>
+  <div class="planes" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="dashes" data-dashes="hero" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="rev" src="assets/hyweb-reverse.png" alt="HYweb 凌網">
+    <div class="idx"><i></i>Design Center AI Workshop</div>
+    <h1><span>設計中心 AI 工作坊</span></h1>
+    <p class="sub">約四週，每位同仁從頭到尾獨立完成一件可實際體驗的作品，於 1/14 尾牙發表。</p>
+    <div class="chip" id="countdown" hidden><span class="dot"></span><span id="cdText"></span></div>
+    <div class="keydates">
+      <div><b>12.10</b><span>說明會</span></div>
+      <div><b>12.17</b><span>企劃書繳交</span></div>
+      <div><b>01.08 10:00</b><span>作品交件，逾時不候</span></div>
+      <div><b>01.14</b><span>尾牙決審與頒獎</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="purpose" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>01</b><i></i>Purpose</div><h2>活動目的</h2></div>
+      <p class="lead">每位同仁在約四週內，從頭到尾獨立完成一件可實際體驗的作品，並於 1/14 尾牙發表。作品內容必須涵蓋幾個要素：</p>
+    </div>
+    <ol class="factors">
+      <li><b>01</b>時程控管</li>
+      <li><b>02</b>資源蒐集與協調</li>
+      <li><b>03</b>與 AI 能否順利協作，截長補短</li>
+      <li><b>04</b>創新能力</li>
+      <li><b>05</b>表達能力</li>
+    </ol>
+    <p class="statement">所有作品網頁將收錄於設計中心作品集，為業務洽談案件提供新的可能性。</p>
+    <div class="three">
+      <div class="card"><h3>對象</h3><p>設計中心全體同仁（評審除外）。</p></div>
+      <div class="card"><h3>形式</h3><p>個人參賽（對評審採匿名制）。</p></div>
+      <div class="card"><h3>繳交內容</h3><p>企劃書（12/17）、完成作品、作品網頁、60 秒說明影片。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="themes" data-slide data-dense>
+  <div class="dashes" data-dashes="soft" style="right:0;top:0;width:30%;height:42%;opacity:.35" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>02</b><i></i>Themes</div><h2>主題與選題</h2></div>
+      <p class="lead">從下列七大方向擇一。A 到 F 共附 13 個參考情境，可直接採用、調整或自訂；作品形式與工具依題目選擇。分類依主要提案價值選擇，技術與作品形式可以跨類。</p>
+    </div>
+    <div class="themes">
+      <article class="theme"><div class="lt">A</div><h3>影像創作</h3><p>運用影像、動畫、聲音與敘事，重新表達政策、知識、故事或服務內容。</p><ul><li><b>A1</b>政策資訊影像化</li><li><b>A2</b>用影像預演服務</li></ul></article>
+      <article class="theme"><div class="lt">B</div><h3>互動體驗</h3><p>將以閱讀、觀看為主的內容，轉成能探索、操作、選擇或參與的體驗。</p><ul><li><b>B1</b>數位典藏主題探索</li><li><b>B2</b>政府主題與政策遊戲</li><li><b>B3</b>場館手機與 AR 互動</li></ul></article>
+      <article class="theme"><div class="lt">C</div><h3>開放資料應用</h3><p>從民眾日常的不便出發，把政府開放資料整理、整合為可使用的服務原型。</p><ul><li><b>C1</b>用資料改善生活查詢</li><li><b>C2</b>用 GIS 看懂生活環境</li></ul></article>
+      <article class="theme"><div class="lt">D</div><h3>服務創新</h3><p>從客戶的領域出發，觀察尚未滿足的需求，提出新的服務內容、流程或使用方式。</p><ul><li><b>D1</b>從需求重新設計服務</li><li><b>D2</b>發現服務旅程的新機會</li></ul></article>
+      <article class="theme"><div class="lt">E</div><h3>工作流程創新</h3><p>從協作、設計、製作與交付的卡點出發，改善重複作業、溝通落差與檢查成本。</p><ul><li><b>E1</b>讓抽象風格成為共識</li><li><b>E2</b>一份內容，多種交付</li></ul></article>
+      <article class="theme"><div class="lt">F</div><h3>創意表現</h3><p>以創意概念與藝術指導為核心，做出具鮮明風格、細節品質與完整體驗的作品。</p><ul><li><b>F1</b>有鮮明個性的主題網站</li><li><b>F2</b>會回應觀眾的互動視覺</li></ul></article>
+      <article class="theme g"><div class="lt">G</div><h3>自由發揮</h3><p>從自己的觀察、興趣或工作經驗提出題目，說明想為誰創造什麼價值，並完成可直接體驗的作品。</p></article>
+      <article class="theme links"><h3>13 個情境的完整說明</h3><p>情境、素材與開放資料請見選題網頁。同一份內容由三種 AI 製作，可順便比較設計效果。</p>
+        <a class="pick" href="topics/claude.html" target="_blank" rel="noopener"><b>Claude 版</b><i>↗</i></a>
+        <a class="pick" href="topics/codex.html" target="_blank" rel="noopener"><b>Codex 版</b><i>↗</i></a>
+        <a class="pick" href="topics/gemini.html" target="_blank" rel="noopener"><b>Gemini 版</b><i>↗</i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="formats" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>03</b><i></i>Formats</div><h2>作品形式</h2></div>
+      <p class="lead">作品可以是產品、動態網站、影片或解決方案．．．等，必須是能直接體驗的成品。</p>
+    </div>
+    <div class="three">
+      <div class="card"><div class="big">01</div><h3>可操作的</h3><p>產品、網站與工具要能實際操作。</p></div>
+      <div class="card"><div class="big">02</div><h3>影片</h3><p>要是完整成片。</p></div>
+      <div class="card"><div class="big">03</div><h3>解決方案</h3><p>要有可示範的原型或流程。</p></div>
+    </div>
+    <div class="band"><div class="dashes" data-dashes="band" aria-hidden="true"></div><b>不符資格</b><span>只有簡報、設計稿或畫面截圖。</span></div>
+  </div>
+</section>
+
+<section class="sec tint" id="submit" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>04</b><i></i>Submission</div><h2>繳交項目</h2></div>
+      <p class="lead">一律以主辦單位提供的編號繳交，內容不得出現自己的姓名或個人帳號。</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="badge">12.17</div>
+        <div class="d">2026.12.17（四）前</div>
+        <h3>企劃書</h3>
+        <p>內容包含題目、要解決的問題、時程、預計使用的工具與為什麼選它，以及「這次想學會的一件事」：一項平常工作中沒用過的做法或工具，例如自己做出能操作的網頁、寫劇情、做影片。</p>
+      </div>
+      <div class="step">
+        <div class="badge">12.29</div>
+        <div class="d">2026.12.29（二）</div>
+        <h3>線上進度交流（自由參與）</h3>
+        <p>中途交流進度與卡關之處，自由參加。</p>
+      </div>
+      <div class="step">
+        <div class="badge">01.08</div>
+        <div class="d">2027.01.08（五）10:00 前</div>
+        <h3>交件，逾時不候，需包含：</h3>
+        <ol>
+          <li><b>作品</b>：可直接體驗的連結或檔案（全部雲端，請將連結設置在作品網頁中）。</li>
+          <li><b>作品網頁</b>：一頁式，形式不拘，放在主辦單位提供的編號網址，內容須包含目標、對象、作品連結與 60 秒影片、做法與使用工具、製作過程、心得。</li>
+          <li><b>60 秒影片</b>：產品與網站錄下實際操作畫面；影片作品剪一段 60 秒精華；解決方案錄下示範流程。加上字幕，配音不可以用自己的聲音，不露臉、不出現姓名。用於決賽當天播放。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="timeline" data-slide data-dense>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>05</b><i></i>Timeline</div><h2>時程</h2></div>
+      <p class="lead">2026.12.10 公布辦法，2027.01.08 10:00 前交件，逾時不候；2027.01.14 尾牙決審。</p>
+    </div>
+    <div class="gantt" id="gantt" role="table" aria-label="工作坊甘特圖"></div>
+    <div class="keys">
+      <div><b>2026.12.17（四）</b><span>繳交企劃書</span></div>
+      <div><b>2027.01.08（五）10:00</b><span>交件截止</span></div>
+      <div><b>2027.01.12（二）10:00</b><span>補件截止</span></div>
+      <div><b>2027.01.14（四）</b><span>尾牙決審與頒獎</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="check" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>06</b><i></i>Review · Step 1</div><h2>評審與評分</h2></div>
+    </div>
+    <div class="stages">
+      <div class="on"><b><em>1</em>資格檢核</b><span>2027.01.08（五）</span></div>
+      <div><b><em>2</em>初審</b><span>2027.01.12（二）～01.13（三）</span></div>
+      <div><b><em>3</em>決審</b><span>2027.01.14（四）</span></div>
+    </div>
+    <div class="two">
+      <div>
+        <p>依檢核表逐項確認，只做客觀檢核，不參與評分與名次：</p>
+        <ul class="checklist">
+          <li>作品可依其形式直接體驗</li>
+          <li>作品網頁包含規定的每一項內容</li>
+          <li>有 60 秒影片與字幕</li>
+          <li>過程紀錄齊全，並註明資料來源與真實、模擬資料</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>缺項補件</h3>
+        <p>缺項者會於 <b>2027.01.08（五）18:00 前</b>收到通知，可於 <b>2027.01.12（二）10:00 前</b>補件一次。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prelim" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>07</b><i></i>Review · Step 2</div><h2>初審<small class="hdate">2027.01.12（二）～01.13（三）</small></h2></div>
+    </div>
+    <div class="two">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>看什麼</th><th class="num">配分</th></tr></thead>
+          <tbody>
+            <tr><td class="t"><i class="chipc" style="background:#0A4579"></i>想法創意</td><td>切入點是否新穎，是否真的解決某個人的問題</td><td class="num">25</td></tr>
+            <tr><td class="t"><i class="chipc" style="background:#0156A2"></i>規劃完整度</td><td>有沒有想到尾：誰會用、為什麼會再用、怎麼知道有效、做不到的部分怎麼辦</td><td class="num">25</td></tr>
+            <tr><td class="t"><i class="chipc" style="background:#0165E0"></i>實作完成度</td><td>作品是否做到可以直接體驗，依作品形式判斷</td><td class="num">20</td></tr>
+            <tr><td class="t"><i class="chipc" style="background:#1CB6FE"></i>設計呈現</td><td>整體視覺與影音品質是否幫助理解</td><td class="num">15</td></tr>
+            <tr><td class="t"><i class="chipc" style="background:#11DDDD"></i>AI 運用</td><td>用了哪些工具與資源、用得深不深、失敗後怎麼修正</td><td class="num">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="donutbox"><svg class="donut2" viewBox="0 0 580 420" role="img" aria-label="初審配分：想法創意 25、規劃完整度 25、實作完成度 20、設計呈現 15、AI 運用 15，合計 100"><circle class="seg" cx="290" cy="212" r="108" fill="none" stroke="#0A4579" stroke-width="50" stroke-dasharray="165.65 512.94" stroke-dashoffset="-0.00" transform="rotate(-90 290 212)" style="--d:0"/><circle class="seg" cx="290" cy="212" r="108" fill="none" stroke="#0156A2" stroke-width="50" stroke-dasharray="165.65 512.94" stroke-dashoffset="-169.65" transform="rotate(-90 290 212)" style="--d:1"/><circle class="seg" cx="290" cy="212" r="108" fill="none" stroke="#0165E0" stroke-width="50" stroke-dasharray="131.72 546.87" stroke-dashoffset="-339.29" transform="rotate(-90 290 212)" style="--d:2"/><circle class="seg" cx="290" cy="212" r="108" fill="none" stroke="#1CB6FE" stroke-width="50" stroke-dasharray="97.79 580.80" stroke-dashoffset="-475.01" transform="rotate(-90 290 212)" style="--d:3"/><circle class="seg" cx="290" cy="212" r="108" fill="none" stroke="#11DDDD" stroke-width="50" stroke-dasharray="97.79 580.80" stroke-dashoffset="-576.80" transform="rotate(-90 290 212)" style="--d:4"/><text class="lab" x="403.1" y="106.9" text-anchor="start" fill="#0A4579" style="--d:0">想法創意 25</text><text class="lab" x="403.1" y="333.1" text-anchor="start" fill="#0156A2" style="--d:1">規劃完整度 25</text><text class="lab" x="196.0" y="349.4" text-anchor="end" fill="#0165E0" style="--d:2">實作完成度 20</text><text class="lab" x="132.0" y="195.0" text-anchor="end" fill="#0E7FB8" style="--d:3">設計呈現 15</text><text class="lab" x="217.4" y="77.4" text-anchor="end" fill="#0B8A8A" style="--d:4">AI 運用 15</text><text x="290" y="202" text-anchor="middle" class="c1">初審</text><text x="290" y="252" text-anchor="middle" class="c2">100</text></svg></div>
+        <p class="note" style="margin-top:1.4em">每一項以 100 分為滿分，依配分換算後加總為總分。是否達 70、80 分以原始總分認定；前五名的排序，會另以標準化分數校正評審之間給分寬嚴的差異。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="final" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>08</b><i></i>Review · Step 3</div><h2>決審<small class="hdate">2027.01.14（四）</small></h2></div>
+      <p class="lead">初審達 80 分者取前五名進入決審，人數不足則從缺。入圍名單於尾牙現場影片播放後公布。</p>
+    </div>
+    <div class="oneline"><span class="seg"><b><span data-count="8">8</span><small>分鐘</small></b>現場示範：用作品網頁與作品本身，不需另做簡報</span><span class="plus" aria-hidden="true">＋</span><span class="seg"><b><span data-count="7">7</span><small>分鐘</small></b>提問：題目從初審意見表單中抽選</span><span class="total">每組 <b>15</b> 分鐘</span></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>看什麼</th><th class="num">比重</th></tr></thead>
+        <tbody>
+          <tr><td class="t">初審分數</td><td>初審成績直接帶入</td><td class="num">40%</td></tr>
+          <tr><td class="t">完整度</td><td>現場操作的細節品質，經不經得起實際操作與追問</td><td class="num">20%</td></tr>
+          <tr><td class="t">可行性</td><td>客戶會不會買單，做不到的部分怎麼辦</td><td class="num">20%</td></tr>
+          <tr><td class="t">表達與應答</td><td>說明是否清楚、示範是否順利、能不能回答提問</td><td class="num">20%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:1em">三位現場評審：行銷部主管、U10 主管、U20 主管。</p>
+  </div>
+</section>
+
+<section class="sec prize" id="prize" data-slide>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="dashes" data-dashes="prize" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>09</b><i></i>Prize</div><h2>獎金</h2></div>
+      <p class="lead">完成繳交即有基本獎金。初審與決審獎金不累加，依個人最高一級發放。</p>
+    </div>
+    <div class="podium">
+      <div><span>決審第 1 名</span><b data-count="30000">30,000</b></div>
+      <div><span>決審第 2 名</span><b data-count="20000">20,000</b></div>
+      <div><span>決審第 3 名</span><b data-count="16000">16,000</b></div>
+      <div><span>決審第 4 名</span><b data-count="14000">14,000</b></div>
+      <div><span>決審第 5 名</span><b data-count="12000">12,000</b></div>
+    </div>
+    <div class="two">
+      <table>
+        <thead><tr><th>初審等級</th><th class="num">獎金（新台幣）</th></tr></thead>
+        <tbody>
+          <tr><td>80 分以上</td><td class="num">10,000</td></tr>
+          <tr><td>70～79 分</td><td class="num">8,000</td></tr>
+          <tr><td>未達 70 分</td><td class="num">5,000</td></tr>
+          <tr><td>未通過資格檢核（含補件未過）</td><td class="num">0</td></tr>
+          <tr><td>最佳人氣獎（另計）</td><td class="num">3,000</td></tr>
+        </tbody>
+      </table>
+      <ul class="checklist">
+        <li>最佳人氣獎可與上表獎金累加。全部作品都可被投，參賽者每人在尾牙現場投兩票，不可投給自己；表單實名填寫僅供核對，對外匿名，不計入決審總分。</li>
+        <li>個人分數與各評審給分會後私下通知本人，現場只公布名次。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="day" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>10</b><i></i>Final Round</div><h2>決賽流程</h2></div>
+      <p class="lead">2027.01.14（四）尾牙午餐後，15:00 開始，約三小時。</p>
+    </div>
+    <div class="sched">
+      <div class="slot"><span class="t">15:00～15:25</span><span class="m">25 分</span><div class="c">開場、播放全部作品的 60 秒影片、公布入圍名單、最佳人氣獎投票<i style="--w:33"></i></div></div>
+      <div class="slot"><span class="t">15:25～15:35</span><span class="m">10 分</span><div class="c">休息，入圍者確認設備與連線<i style="--w:13"></i></div></div>
+      <div class="slot hot"><span class="t">15:35～16:50</span><span class="m">75 分</span><div class="c">入圍五組作品示範與提問（每組示範 8 分鐘、提問 7 分鐘）<i style="--w:100"></i></div></div>
+      <div class="slot"><span class="t">16:50～17:20</span><span class="m">30 分</span><div class="c">評審評分、講評（不透露名次）<i style="--w:40"></i></div></div>
+      <div class="slot"><span class="t">17:20～17:35</span><span class="m">15 分</span><div class="c">公布名次與最佳人氣獎、頒獎<i style="--w:20"></i></div></div>
+      <div class="slot"><span class="t">17:35～18:00</span><span class="m">25 分</span><div class="c">休息、主管抽獎遊戲、結語<i style="--w:33"></i></div></div>
+    </div>
+    <p class="note" style="margin-top:1.2em">入圍名單與名次都在尾牙當天揭曉。每位參賽者都需確認所有作品皆可在雲端執行，確保當天可以直接示範。</p>
+  </div>
+</section>
+
+<section class="sec tint" id="rules" data-slide>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>11</b><i></i>Resources &amp; Rules</div><h2>資源與規範</h2></div>
+      <p class="lead">工具自行選擇，資料使用請遵守以下規範。</p>
+    </div>
+    <div class="three">
+      <div class="card">
+        <h3>資源</h3>
+        <ul class="checklist">
+          <li>工具補貼：每人 NT$1,000，合併獎金一起發放，自行選擇與訂閱工具</li>
+          <li>工具回報：發表時說明選了什麼工具，花了多少錢，是否適合部門用。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>資料與安全規範</h3>
+        <ul class="checklist">
+          <li>題目一律使用虛構情境或已公開資料。</li>
+          <li>不得將真實標案文件、客戶資料或個人資料上傳至任何 AI 工具。</li>
+          <li>作品與過程紀錄須註明真實資料與模擬資料。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>作品運用與後續</h3>
+        <ul class="checklist">
+          <li>所有作品網頁收錄於設計中心作品集，供業務對外介紹；著作權歸屬依公司規定辦理。</li>
+          <li>尾牙後的下一次部門會議，每人分享觀摩心得：最意外的是哪一件、它想到什麼我沒想到、我下次會改變什麼。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="refs">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><b>12</b><i></i>References</div><h2>參考資料</h2></div>
+      <p class="lead">以下網站與 GitHub 專案整理自設計中心的「收藏網站」清單，分為工具類、設計技法、GIS 與開放資料、立體導覽、其他作品與主題參考，提供選題發想、技術參考與作品呈現的觀摩起點。每項附上簡要說明；部分網站需在瀏覽器中執行程式才會顯示內容，說明中另有註記。</p>
+    </div>
+    <div class="filters" role="group" aria-label="依分類篩選" id="refFilters"></div>
+    <div class="refgrid" id="refGrid"></div>
+  </div>
+</section>
+
+<section class="sec end" id="end" data-slide data-cover>
+  <div class="dashes" data-dashes="end" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="rev" src="assets/hyweb-reverse.png" alt="HYweb 凌網">
+    <h2>期待你的作品</h2>
+    <p class="lead" style="color:rgba(255,255,255,.9);font-size:1.3em;margin-top:.6em">12.17 企劃書　·　01.08 10:00 交件　·　01.14 尾牙見</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><i></i><img src="assets/hyweb-color.png" alt="HYweb 凌網"></footer>
+<button class="totop" type="button" id="toTop" aria-label="回到頁首"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="簡報模式">
+  <div id="stage"><div id="slot"></div><div class="fline"></div><img class="flogo" src="assets/hyweb-color.png" alt=""></div>
+  <div class="deckbar">
+    <button type="button" id="prevBtn" aria-label="上一頁">‹</button>
+    <span id="pageNo" aria-live="polite"></span>
+    <button type="button" id="nextBtn" aria-label="下一頁">›</button>
+    <button type="button" id="exitBtn">離開（Esc）</button>
+  </div>
+</div>
+
+<script>
+const REFS = [
+  {g:"工具類", items:[
+    ["make-the-film（GitHub）","https://github.com/JamesDimachkie/make-the-film","給 AI agent 用的技能，從一句簡報製作畫面與聲音同步的短片與動態作品，先出低解析預覽供確認，再輸出 1920×1080 成片。"],
+    ["antigravity-model-usage（GitHub）","https://github.com/DYY-Studio/antigravity-model-usage","Antigravity 2.0 桌面版的側邊面板，即時顯示各模型剩餘額度、重置倒數、訂閱方案與 AI 點數。"],
+    ["Claude Academy 課程地圖","https://yojuhsu.com/claude-academy-map","許幼如個人整理的非官方課程地圖，把 Anthropic 的 29 門免費課程依用途與先修建議排列，附概念關係圖、合作夥伴認證階梯與完課心得。"],
+    ["POSE & CHARACTER Atlas","https://ai-pose-gallery.anhao.app/","Anhao 製作的 AI 角色參考圖庫，收錄四千多張多角度姿勢、服裝與 CC0 人像髮型，可組合臉、服裝與姿勢後線上合成角色圖。"],
+    ["OpenAI Academy 活動","https://academy.openai.com/public/events","OpenAI 官方學習活動列表，包含線上直播、現場活動與重播，主題涵蓋 ChatGPT 入門、Codex 訓練營，以及政府與教育應用。"]
+  ]},
+  {g:"設計技法", items:[
+    ["scroll-world（GitHub）","https://github.com/oso95/scroll-world","把品牌變成可捲動 3D 世界的技能：先把場景靜態圖轉成影片片段，再讓捲動位置控制鏡頭飛行。"],
+    ["OpenDesign：開封夜遊網站設計","https://open-design.ai/showcase-artifacts/kaifeng-night-tour-website-design/97ac199cad62a712?type=all","OpenDesign 平台上的作品預覽頁，題目為開封夜遊網站設計；內容需在瀏覽器中執行才會顯示。"],
+    ["walk with Zilin","https://walk-with-zilin.vercel.app/","互動網頁作品，內容需在瀏覽器中執行才會顯示，請直接開啟體驗。"],
+    ["Jesko Jets","https://jeskojets.com/","私人包機品牌官網，以大幅標語、機艙內裝藍圖與機型規格表，搭配雲層與機窗影像營造高端品牌感。"],
+    ["ほとりで（hotoride）","https://hotoride.com/","UR 都市機構與大阪公立大學合作的社區實驗場域網站，以筆記本為比喻，可拖曳、捲動自由探索，搭配便利貼風插圖與載入動畫。"],
+    ["Don't Board Me","https://dontboardme.com/","寵物到府照護服務網站，以彈球小遊戲進站，搭配狗狗照片輪播與步驟式流程說明，語氣溫暖親切。"],
+    ["Moooi：A Life Extraordinary（Monster Garden）","https://www.moooi.com/us/a-life-extraordinary#monster-garden","荷蘭設計品牌 Moooi 的品牌敘事頁面；自動讀取失敗，請直接開啟觀看 Monster Garden 段落。"],
+    ["Emons","https://www.emons.de/en","德國物流公司官網，以 3D 動畫影片開場，搭配編號切換的服務分頁、數字統計、新聞輪播與展開式問答。"],
+    ["And Idea","https://www.andidea.jp/","日本影像、技術開發與生成式 AI 培訓工作室官網，深色主題、全螢幕循環影片、捲動開場與章節式導覽。"],
+    ["Northsand","https://northsand.co.jp/","日本設計公司官網，以逐格動畫敘事呈現公司理念，結尾以可點擊、會走動與跳躍的小人物引導瀏覽。"],
+    ["The Last Boring Slide","https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah","以 three.js 製作的全螢幕 3D 簡報作品，屬於外部公開的 Claude artifact，可參考簡報不只是平面頁面的做法。"],
+    ["戰史檔案館：中途島戰役","https://battle-archive.skyfaring.net/battles/midway/","以 3D 運鏡與時間軸重現 1942 年中途島戰役，標示兩軍陣型、艦隊移動與重大事件。"],
+    ["HUMAN.md","https://www.human-md.ai/","Briana May 的個人工作宣言，以純文字列出在 AI 時代人能帶來什麼的十項原則，以及想停止與想多做的事。"],
+    ["premotio","https://premotio.com/","把完成的設計轉成動態影片的工具，提供數百種動態預設，可透過 MCP 串接 AI 助手編排，支援多種比例與 4K 匯出。"],
+    ["WebConf Taiwan 2026","https://webconf.tw/","年度網頁技術研討會，主題「湧現」，2026.12.11–12 於瓶蓋工廠台北製造所舉行，議程涵蓋 AI Agent 與工具串接；視覺由 MonoLab 設計。"],
+    ["Superlocal","https://www.superlocaldesign.com/en","烏拉圭蒙特維多的國際設計節網站，以「流通」為主題，搭配硬幣造型的品牌圖像與點狀字體。"]
+  ]},
+  {g:"GIS、開放資料", items:[
+    ["mini-taiwan-pulse（GitHub）","https://github.com/ianlkl11234s/mini-taiwan-pulse","開源專案，把交通部 TDX、中央氣象署、OpenStreetMap 等開放資料疊在同一張 3D 地圖與時間軸，並可讓 AI Agent 操作地圖做空間分析；採 React、Mapbox GL、Three.js 等技術。"],
+    ["Mini Taiwan Pulse 台灣即時脈動地圖","https://mini-taiwan-pulse.itsmigu.com/","上述專案的線上版，把航班、船舶、列車、公車與能源、農業、水資源等圖層疊在 3D 地圖上，支援即時、回放與區域比較。"],
+    ["Flight Arc","https://flight-arc.itsmigu.com/","以全球機場為入口的 3D 航跡地圖，把約 12.6 萬筆真實航班軌跡畫成光軌，可回放、比較並以 Cinema Mode 錄影匯出。"],
+    ["NEXT GEN 生育門檻可視化","https://popolab-tw.github.io/next-gen/map/","海島上的波波與 Claude 合作製作，把 4,698 位玩家心中「養孩子需要多高收入」以 3D 台灣地圖光點呈現，可依縣市、住法與托育方式切換。"],
+    ["軌島","https://railisland.tw/","台灣鐵道即時地圖與時刻表，涵蓋台鐵、高鐵、捷運與輕軌，2D／3D 切換，並加入集章、旅程護照等遊戲化元素。"],
+    ["東京断面図","https://maps.chizutodesign.com/tokyo-danmenzu/?view=3d&aux=1&lbl=1&lang=en#12/35.67/139.75/0/50","chizutodesign 以 3D 縱斷面圖呈現東京地鐵 13 條路線的深度與走向，垂直放大約 10 倍，看出地形與地鐵的高低關係。"],
+    ["USA Civ 經濟地圖","https://karpathy.ai/usaciv/","把美國真實經濟數據畫成策略遊戲風格的地圖，以六角形地形、城市產值與資源圖層呈現，資料來自 Census、BEA、NOAA、USGS 等。"],
+    ["DXFast","https://dxfast.four-get.com/","免費下載臺中市地籍圖與數值地形圖 DXF，以及雙北、高雄的 3D 建物量體與都市計畫 CAD，以互動地圖點選或框選後下載。"],
+    ["颱風流域連動儀表板（淡水河）","https://typhoon-cascade.pages.dev/?basin=tamsui","Mini Taiwan Pulse 的研究原型，以時間軸串起颱風期間雨量、水位、水庫、濁度與橋梁的連動，並註明非官方警報。"]
+  ]},
+  {g:"立體導覽", items:[
+    ["2026 Meet Taipei 線上展位導覽","https://mt26.monglo.com/","Monglo 製作的展場導覽，以白模平面圖與分區色彩呈現展區，可搜尋展位、查看舞台議程並留言給攤位。"],
+    ["Pocket City / Pocket Nature","https://april-zhu.com/pocketcity","April Zhu 示範以 Claude 技能生成任何城鎮的等角微縮模型，範例為阿姆斯特丹運河區，建築資料取自 3DBAG 與 OpenStreetMap。"],
+    ["Small SF","https://smallsf.com/","舊金山的插畫式等角地圖，可拖曳縮放，整合大眾運輸、飛機與天空等即時資訊。"]
+  ]},
+  {g:"其他作品", items:[
+    ["simulab-skill（GitHub）","https://github.com/ecapri-dev/simulab-skill","Claude Code 技能，把任何主題做成會自己組裝、分章節講解、最後可讓人動手操作的 3D 互動實驗室網頁，並可輸出 60 fps 影片。"],
+    ["Famelack","https://famelack.com/","以 3D 地球儀瀏覽全球直播電視、網路電台與即時攝影機，免帳號、無廣告。"],
+    ["天空花園","https://myskygarden.com/zh-tw","線上追思網站，為想念的人種下一棵樹，以照片與信件保存回憶，以淡粉色調與花園意象呈現。"],
+    ["Radio Garden","https://radio.garden/","旋轉地球儀收聽世界各地的即時廣播電台。"],
+    ["方寸","https://fangcuntw.vercel.app/","網站已搬遷，此網址為自動跳轉的過渡頁，請開啟後前往新網址。"],
+    ["flightcn","https://flightcn.yencheng.dev/","開源的 React 航班視覺化元件，以 MapLibre 打造，提供航線、航班追蹤、飛機軌跡等 13 個互動範例與程式碼。"],
+    ["WiringLab 室內配線練習室","https://wiring-lab.com/?view=home","室內配線的學習與練習網站，以分站練習與學科區塊組成。"],
+    ["Cyber Creek Dive","https://cybercreekdive.pages.dev/","互動網頁作品；自動讀取失敗，請直接開啟體驗。"],
+    ["なちゃっと水族館 3D 模型庫","https://cda-social.github.io/aquarium/models-gallery.html","CC0 授權的魚類與海洋生物 3D 模型與動作，以 three.js 在瀏覽器呈現，可分類篩選。"],
+    ["なちゃっとの夏休み","https://cda-social.github.io/moritsuki/","夏日 3D 探索小遊戲，作者表示以 Claude Code 五天開發完成，以蟬鳴、海浪等環境音營造氛圍。"],
+    ["往下三萬年","https://yojuhsu.com/taiwan-prehistory-30000-years#top","許幼如以 AI 協助製作的台灣史前史互動網頁，以七站故事串起遺址，每句標註「讀到原文」「轉述」「想像」等來源等級。"],
+    ["臺灣三萬年地圖","https://yojuhsu.com/taiwan-30000-years-map","點選任一地點可看到從冰期到今天八個時代的變化，以少女與小黑狗的故事串起導覽，可播放時間軸。"],
+    ["MomoLab","https://momolab.netlify.app/","國文教師 Momo 以古典文本製作的嚴肅遊戲與互動文學，採分歧抉擇、多重結局，並附 AI 教學工具。"],
+    ["枯山水小庭","https://wenser0416-lab.github.io/zen-garden/","互動網頁庭園，可在庭院中耙沙、擺石、靜坐、點茶，搭配聲音與睡前漸靜模式營造禪意。"],
+    ["命運聊心室","https://fate.1-0.tw/","占卜與命理網站，結合 AI 命理導師對話與點數、每日任務等遊戲化設計，深色神秘風格。"],
+    ["SVG 動畫圖鑑","https://svg-scene-atlas.pages.dev/","101 組原創寬幅 SVG 場景動畫，每組為單一 HTML，含日夜循環與點擊互動，並附 Prompt 與 Claude Skill。"]
+  ]},
+  {g:"主題參考", items:[
+    ["puma.taipei 黑客松議題","https://puma.taipei/hackathon#issues","臺北市長參選人沈伯洋競選網站的黑客松議題頁；目前僅顯示選後致謝文字，議題內容已無法瀏覽。"],
+    ["2026 雙北程式設計節 往屆","https://codefest.taipei/2026-spring/past","以開源技術與數據可視化為主軸的雙北黑客松，聚焦智慧城市與市政服務。"],
+    ["臺北城市儀表板","https://citydashboard.taipei/dashboard?index=metro&city=taipei","臺北市城市儀表板的捷運主題頁；網站不開放自動讀取，請直接開啟查看。"],
+    ["臺北生成藝術節 歷屆作品","https://genartfest.taipei/Collection","臺北市政府主辦的生成藝術競賽，依年度與組別收錄得獎作品。"],
+    ["115 年新竹政策黑客松 許願池","https://115hsinchuhackathon.com/wish","新竹市政府主辦，市民依公共參與、社福安居、創新創業、文化教育、宜居永續五組提出許願卡並附議。"],
+    ["總統盃黑客松","https://presidential-hackathon.taiwan.gov.tw/","行政院主辦的公私協力平台，運用政府開放資料與科技解決社會問題，網站有歷屆主題與提案。"],
+    ["g0v 零時政府 作品集","https://g0v.tw/intl/zh-TW/portfolio/","公民開源社群的成果介紹，包括 Cofacts 真的假的、萌典、中央政府總預算視覺化等。"],
+    ["AI 郵報 OPEN LAB 2026 AI Playground","https://openlab.aiposthub.com/playground/","AI 郵報年會的現場 AI 體驗展示，介紹展示機種與五類 AI 體驗並提供預約。"]
+  ]},
+  {g:"其他收藏", items:[
+    ["HYUX Works","https://work.hyuxteam.com/","設計中心的提案與互動作品集，收錄文化場館、數位策展、圖書館服務與互動學習等十一個專案的畫面、設計重點與 DEMO。"],
+    ["國家圖書館南部分館 智慧服務全息導覽","https://wuxx95-sys.github.io/ncl-hologram/?src=qr","約 2 分 20 秒的導覽影片頁，以一位讀者的光點串起各樓層的服務機器人、AMR、館藏盤點設備與 AI Agent 儀表板。"]
+  ]}
+];
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch { return ""; } };
+
+/* brand data graphic: diagonal capsule dashes */
+function dashes(el, seed){
+  let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const n = 14, W = 400, H = 300;
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="dash-anim"><defs>
+    <linearGradient id="dg${seed}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1CB6FE" stop-opacity=".15"/><stop offset=".6" stop-color="#1CB6FE"/><stop offset="1" stop-color="#11DDDD"/></linearGradient></defs>`;
+  for (let i = 0; i < n; i++){
+    const x = rnd()*W*1.1 - 20, y = rnd()*H*1.1, len = 30 + rnd()*90, w = 6 + rnd()*8;
+    const d = len/Math.SQRT2;
+    s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+d).toFixed(1)}" y2="${(y-d).toFixed(1)}" stroke="url(#dg${seed})" stroke-width="${w.toFixed(1)}" stroke-linecap="round" style="--dur:${(6+rnd()*8).toFixed(1)}s;--dl:-${(rnd()*8).toFixed(1)}s" opacity="${(.45+rnd()*.55).toFixed(2)}"/>`;
+  }
+  el.innerHTML = s + "</svg>";
+}
+document.querySelectorAll("[data-dashes]").forEach((el,i) => dashes(el, i+3));
+
+/* countdown to next deadline */
+(function(){
+  const marks = [["企劃書繳交", new Date("2026-12-17T23:59:00+08:00")],["作品交件", new Date("2027-01-08T10:00:00+08:00")],["尾牙決審", new Date("2027-01-14T15:00:00+08:00")]];
+  const now = new Date(), next = marks.find(m => m[1] > now);
+  if (!next) return;
+  const days = Math.ceil((next[1] - now) / 864e5);
+  document.getElementById("cdText").innerHTML = `距離${esc(next[0])}還有 <b>${days}</b> 天`;
+  document.getElementById("countdown").hidden = false;
+})();
+
+/* gantt */
+(function(){
+  const start = Date.UTC(2026,11,10), end = Date.UTC(2027,0,14), span = (end - start) / 864e5 + 1;
+  const pos = (y,m,d) => ((Date.UTC(y,m,d) - start) / 864e5) / span * 100;
+  const rows = [
+    ["說明會，公布辦法與選題",[2026,11,10],[2026,11,10],"","12/10"],
+    ["繳交企劃書",[2026,11,17],[2026,11,17],"","12/17"],
+    ["作品製作期",[2026,11,10],[2027,0,8],"long","12/10～01/08 10:00"],
+    ["線上進度交流（自由參與）",[2026,11,29],[2026,11,29],"light","12/29"],
+    ["交件截止（10:00）",[2027,0,8],[2027,0,8],"","01/08 10:00"],
+    ["補件截止（10:00）",[2027,0,12],[2027,0,12],"","01/12 10:00"],
+    ["六位評審初審",[2027,0,12],[2027,0,13],"","01/12～01/13"],
+    ["尾牙決審與頒獎",[2027,0,14],[2027,0,14],"deep","01/14 15:00"]
+  ];
+  const ticks = [[2026,11,10,"12/10"],[2026,11,17,"12/17"],[2026,11,24,"12/24"],[2026,11,31,"12/31"],[2027,0,7,"01/07"],[2027,0,14,"01/14"]];
+  const grid = ticks.slice(1,-1).map(t => `<span class="g-grid" style="left:${pos(t[0],t[1],t[2])}%"></span>`).join("");
+  const now = new Date(), tday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = (tday >= start && tday <= end) ? `<span class="g-today" style="left:${((tday-start)/864e5)/span*100}%"><span>今天</span></span>` : "";
+  let h = `<div class="g-row g-head" role="row"><div class="g-label" role="columnheader">項目</div><div class="g-track">${ticks.map((t,i) => `<span class="g-tick ${i===0?"first":i===ticks.length-1?"last":""}" style="left:${i===ticks.length-1?100:pos(t[0],t[1],t[2])}%">${t[3]}</span>`).join("")}</div></div>`;
+  rows.forEach((r,i) => {
+    const l = pos(...r[1]), w = pos(...r[2]) + 100/span - l;
+    h += `<div class="g-row" role="row"><div class="g-label" role="rowheader">${esc(r[0])}</div><div class="g-track" role="cell">${grid}${i===0?today:""}<span class="bar ${r[3]} ${w<4?"pt":""}" style="left:${l}%;width:${w}%;--d:${i}"><span class="tip">${esc(r[4])}</span></span></div></div>`;
+  });
+  document.getElementById("gantt").innerHTML = h;
+  if (today) document.querySelectorAll("#gantt .g-row:not(.g-head) .g-track").forEach((t,i) => { if (i) t.insertAdjacentHTML("beforeend", today.replace("<span>今天</span>","")); });
+})();
+
+/* references with filters */
+(function(){
+  const grid = document.getElementById("refGrid"), bar = document.getElementById("refFilters");
+  grid.innerHTML = REFS.map(grp => grp.items.map(([t,u,d]) => `<a class="ref ${/github\.com/.test(u)?"gh":""}" data-g="${esc(grp.g)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="cat">${esc(grp.g)}</span><h3>${esc(t)}<i aria-hidden="true">↗</i></h3><span class="src">${esc(host(u))}</span><p>${esc(d)}</p></a>`).join("")).join("");
+  const total = REFS.reduce((a,g) => a + g.items.length, 0);
+  const cats = [["全部", total], ...REFS.map(g => [g.g, g.items.length])];
+  bar.innerHTML = cats.map(([c,n],i) => `<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}<span>${n}</span></button>`).join("");
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const c = b.dataset.c;
+    grid.querySelectorAll(".ref").forEach(r => { r.hidden = !(c === "全部" || r.dataset.g === c); });
+  });
+})();
+
+/* reveal + counters */
+const GROUPS = [".hero .rev,.hero .idx,.hero h1,.hero .sub,.hero .chip,.keydates div",".head > *",".factors li",".statement",".three > *",".themes > *",".flow .step",".keys > div",".stages > div",".two > *",".oneline",".bigsplit > div",".podium > div",".band",".table-scroll",".slot",".filters",".end .rev,.end h2,.end .lead"];
+function tag(root){
+  GROUPS.forEach(sel => {
+    const seen = new Map();
+    root.querySelectorAll(sel).forEach(el => {
+      if (el.parentElement.closest(".rv")) return;
+      el.classList.add("rv");
+      const p = el.parentElement, n = seen.get(p) || 0; seen.set(p, n+1);
+      el.style.setProperty("--d", Math.min(n, 8));
+    });
+  });
+  root.querySelectorAll(".legend li,.checklist li,.slot").forEach(li => li.style.setProperty("--d", [...li.parentElement.children].indexOf(li)));
+}
+function countUp(el){
+  if (reduce || el.dataset.done) return; el.dataset.done = 1;
+  const to = +el.dataset.count, t0 = performance.now(), dur = to > 100 ? 1300 : 700;
+  const step = t => { const k = Math.min(1,(t-t0)/dur), v = Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function reveal(el){ el.classList.add("in"); el.querySelectorAll?.("[data-count]").forEach(countUp); if (el.matches?.("[data-count]")) countUp(el); }
+tag(document.querySelector("main"));
+const WATCH = ".rv,.donut,.donut2,.flow,.gantt,.checklist,.sched,[data-count]";
+if ("IntersectionObserver" in window && !reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px", threshold:.12});
+  document.querySelectorAll("main :is(" + WATCH + ")").forEach(el => io.observe(el));
+} else document.querySelectorAll(WATCH).forEach(reveal);
+
+/* scroll progress, sticky shadow, nav pill, back to top */
+const prog = document.querySelector(".progress"), topBar = document.querySelector(".top"), toTop = document.getElementById("toTop");
+const nav = document.querySelector(".top nav"), pill = nav.querySelector(".navpill"), links = [...nav.querySelectorAll("a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty("--p", max > 0 ? scrollY / max : 0);
+  topBar.classList.toggle("scrolled", scrollY > 8);
+  toTop.classList.toggle("show", scrollY > innerHeight);
+  let cur = -1; targets.forEach((t,i) => { if (t && t.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  links.forEach((a,i) => a.classList.toggle("on", i === cur));
+  if (cur >= 0) { const a = links[cur]; pill.style.opacity = 1; pill.style.width = a.offsetWidth + "px"; pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({left:a.offsetLeft - 20, behavior: reduce ? "auto" : "smooth"}); }
+  else pill.style.opacity = 0;
+}
+addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
+toTop.onclick = () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+
+/* hero light follows pointer */
+const hero = document.getElementById("home");
+if (!reduce) hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+
+/* presentation mode */
+const slides = [...document.querySelectorAll("[data-slide]")];
+const deck = document.getElementById("deck"), stage = document.getElementById("stage"), slot = document.getElementById("slot"), pageNo = document.getElementById("pageNo");
+let cur = 0, lastFocus = null, wasFull = false;
+function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform = `translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`; }
+function show(i){
+  const dir = i - cur;
+  cur = Math.max(0, Math.min(slides.length-1, i));
+  const c = slides[cur].cloneNode(true);
+  c.removeAttribute("id"); c.removeAttribute("data-slide");
+  slot.replaceChildren(c); slot.scrollTop = 0;
+  slot.classList.remove("enter","back"); void slot.offsetWidth; slot.classList.add("enter"); if (dir < 0) slot.classList.add("back");
+  c.querySelectorAll(WATCH).forEach(el => { el.classList.remove("in"); delete el.dataset.done; });
+  if (reduce) c.querySelectorAll(WATCH).forEach(reveal); else requestAnimationFrame(() => requestAnimationFrame(() => c.querySelectorAll(WATCH).forEach(reveal)));
+  stage.classList.toggle("cover", slides[cur].hasAttribute("data-cover"));
+  pageNo.textContent = `${cur+1} / ${slides.length}`;
+}
+function startDeck(){
+  lastFocus = document.activeElement;
+  const y = scrollY + 80; let i = 0; slides.forEach((s,k) => { if (s.offsetTop <= y) i = k; });
+  document.body.classList.add("present"); fit(); show(i);
+  try { document.documentElement.requestFullscreen?.().catch(()=>{}); } catch {}
+  document.getElementById("nextBtn").focus();
+}
+function endDeck(){
+  document.body.classList.remove("present");
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); } catch {}
+  slides[cur].scrollIntoView({behavior:"auto"}); lastFocus?.focus?.();
+}
+document.getElementById("presentBtn").onclick = startDeck;
+document.getElementById("exitBtn").onclick = endDeck;
+document.getElementById("prevBtn").onclick = () => show(cur-1);
+document.getElementById("nextBtn").onclick = () => show(cur+1);
+addEventListener("resize", () => document.body.classList.contains("present") && fit());
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement) { wasFull = true; fit(); return; }
+  if (wasFull && document.body.classList.contains("present")) { wasFull = false; endDeck(); }
+});
+addEventListener("keydown", e => {
+  if (!document.body.classList.contains("present")) return;
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); show(cur+1); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); show(cur-1); }
+  else if (e.key === "Home") { e.preventDefault(); show(0); }
+  else if (e.key === "End") { e.preventDefault(); show(slides.length-1); }
+  else if (e.key === "Escape") { e.preventDefault(); endDeck(); }
+});
+</script>
+</body>
+</html>
