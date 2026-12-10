@@ -131,6 +131,18 @@ h1,h2,h3,h4{font-family:var(--font);margin:0;line-height:1.3}
 .band .dashes{right:-3%;top:-40%;width:40%;height:180%;opacity:.55}
 
 /* submit */
+.fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em;margin-bottom:2.6em}
+.fmt .card{padding:1.2em 1.4em;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6em;align-items:baseline;align-content:start}
+.fmt .card .big{margin:0}
+.fmt .card h3{margin:0 0 .5em}
+.fmt .card p{grid-column:1/-1}
+.fmt .big{font-size:2em}
+.fmt .card.no{position:relative;overflow:hidden;background:var(--g-group);color:#fff;border-color:transparent}
+.fmt .card.no h3{color:#fff}
+.fmt .card.no .big{background:none;-webkit-text-fill-color:var(--green);color:var(--green)}
+.fmt .card.no .dashes{right:-20%;top:-30%;width:90%;height:160%;opacity:.35}
+.fmt .card.no > :not(.dashes){position:relative}
+
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;position:relative}
 .flow::before{content:"";position:absolute;left:2.2em;right:2.2em;top:2.2em;height:3px;background:var(--line);border-radius:3px}
 .flow::after{content:"";position:absolute;left:2.2em;right:2.2em;top:2.2em;height:3px;background:var(--g-sub);border-radius:3px;transform-origin:left;transform:scaleX(var(--fp,1));transition:transform 1.4s var(--ease) .2s}
@@ -226,7 +238,8 @@ td.t{white-space:nowrap;font-weight:700;color:var(--deep)}
 .legend b{font-family:"Gantari",sans-serif;color:var(--deep)}
 .js .donut:not(.in) + .legend li{opacity:.15}
 .oneline{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap;border-radius:18px;padding:1em 1.6em;background:var(--pale);margin-bottom:1.6em}
-.oneline .seg{display:flex;align-items:center;gap:.7em;color:var(--muted)}
+.oneline .seg{display:flex;align-items:center;gap:.6em;color:var(--deep);font-size:1.45em;font-weight:700}
+.oneline .seg b{font-size:1.9em!important}
 .oneline .seg b{font-family:"Gantari",sans-serif;font-size:2.6em;font-weight:900;line-height:1;background:var(--g-sub);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .oneline .seg b small{font-size:.36em;color:var(--mid);-webkit-text-fill-color:var(--mid);margin-left:.15em}
 .oneline .plus{font-size:1.6em;font-weight:700;color:var(--light)}
@@ -337,7 +350,7 @@ body.present #deck{display:block}
   .wrap{padding:0 20px}
   .sec{font-size:16px;padding:4em 0}
   .hero{min-height:0}.hero h1{font-size:2.6em}.hero .dashes{display:none}
-  .head,.keydates,.three,.themes,.flow,.stages,.two,.podium,.bigsplit,.refgrid,.keys{grid-template-columns:minmax(0,1fr)}
+  .head,.keydates,.three,.fmt,.themes,.flow,.stages,.two,.podium,.bigsplit,.refgrid,.keys{grid-template-columns:minmax(0,1fr)}
   .keydates,.keys{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow::before,.flow::after{display:none}
   .g-row{grid-template-columns:8.5em minmax(0,1fr)}
@@ -365,7 +378,7 @@ body.present #deck{display:block}
   <img class="logo" src="assets/hyweb-color.png" alt="HYweb 凌網">
   <nav aria-label="頁內導覽">
     <span class="navpill" aria-hidden="true"></span>
-    <a href="#purpose">目的</a><a href="#themes">主題與選題</a><a href="#formats">作品形式</a><a href="#submit">繳交</a><a href="#timeline">時程</a><a href="#check">評審</a><a href="#prize">獎金</a><a href="#day">決賽流程</a><a href="#rules">規範</a><a href="#refs">參考資料</a>
+    <a href="#purpose">目的</a><a href="#themes">主題與選題</a><a href="#submit">作品形式與繳交</a><a href="#timeline">時程</a><a href="#check">評審</a><a href="#prize">獎金</a><a href="#day">決賽流程</a><a href="#rules">規範</a><a href="#refs">參考資料</a>
   </nav>
   <button class="btn" type="button" id="presentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>簡報模式</button>
 </header>
@@ -437,26 +450,17 @@ body.present #deck{display:block}
   </div>
 </section>
 
-<section class="sec" id="formats" data-slide>
+<section class="sec tint" id="submit" data-slide data-dense>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>03</b><i></i>Formats</div><h2>作品形式</h2></div>
-      <p class="lead">作品可以是產品、動態網站、影片或解決方案．．．等，必須是能直接體驗的成品。</p>
+      <div><div class="idx"><b>03</b><i></i>Formats &amp; Submission</div><h2>作品形式與繳交</h2></div>
+      <p class="lead">一律以主辦單位提供的編號繳交，內容不得出現自己的姓名或個人帳號。</p>
     </div>
-    <div class="three">
+    <div class="fmt">
       <div class="card"><div class="big">01</div><h3>可操作的</h3><p>產品、網站與工具要能實際操作。</p></div>
       <div class="card"><div class="big">02</div><h3>影片</h3><p>要是完整成片。</p></div>
       <div class="card"><div class="big">03</div><h3>解決方案</h3><p>要有可示範的原型或流程。</p></div>
-    </div>
-    <div class="band"><div class="dashes" data-dashes="band" aria-hidden="true"></div><b>不符資格</b><span>只有簡報、設計稿或畫面截圖。</span></div>
-  </div>
-</section>
-
-<section class="sec tint" id="submit" data-slide>
-  <div class="wrap">
-    <div class="head">
-      <div><div class="idx"><b>04</b><i></i>Submission</div><h2>繳交項目</h2></div>
-      <p class="lead">一律以主辦單位提供的編號繳交，內容不得出現自己的姓名或個人帳號。</p>
+      <div class="card no"><div class="dashes" data-dashes="band" aria-hidden="true"></div><div class="big">×</div><h3>不符資格</h3><p>只有簡報、設計稿或畫面截圖。</p></div>
     </div>
     <div class="flow">
       <div class="step">
@@ -488,8 +492,7 @@ body.present #deck{display:block}
 <section class="sec" id="timeline" data-slide data-dense>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>05</b><i></i>Timeline</div><h2>時程</h2></div>
-      <p class="lead">2026.12.10 公布辦法，2027.01.08 10:00 前交件，逾時不候；2027.01.14 尾牙決審。</p>
+      <div><div class="idx"><b>04</b><i></i>Timeline</div><h2>時程</h2></div>
     </div>
     <div class="gantt" id="gantt" role="table" aria-label="工作坊甘特圖"></div>
     <div class="keys">
@@ -504,7 +507,7 @@ body.present #deck{display:block}
 <section class="sec tint" id="check" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>06</b><i></i>Review · Step 1</div><h2>評審與評分</h2></div>
+      <div><div class="idx"><b>05</b><i></i>Review · Step 1</div><h2>評審與評分</h2></div>
     </div>
     <div class="stages">
       <div class="on"><b><em>1</em>資格檢核</b><span>2027.01.08（五）</span></div>
@@ -532,7 +535,7 @@ body.present #deck{display:block}
 <section class="sec" id="prelim" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>07</b><i></i>Review · Step 2</div><h2>初審<small class="hdate">2027.01.12（二）～01.13（三）</small></h2></div>
+      <div><div class="idx"><b>06</b><i></i>Review · Step 2</div><h2>初審<small class="hdate">2027.01.12（二）～01.13（三）</small></h2></div>
     </div>
     <div class="two">
       <div class="table-scroll">
@@ -558,10 +561,10 @@ body.present #deck{display:block}
 <section class="sec tint" id="final" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>08</b><i></i>Review · Step 3</div><h2>決審<small class="hdate">2027.01.14（四）</small></h2></div>
-      <p class="lead">初審達 80 分者取前五名進入決審，人數不足則從缺。入圍名單於尾牙現場影片播放後公布。</p>
+      <div><div class="idx"><b>07</b><i></i>Review · Step 3</div><h2>決審<small class="hdate">2027.01.14（四）</small></h2></div>
+      <p class="lead">初審達 80 分者取前五名進入決審。入圍名單於尾牙現場影片播放後公布。</p>
     </div>
-    <div class="oneline"><span class="seg"><b><span data-count="8">8</span><small>分鐘</small></b>現場示範：用作品網頁與作品本身，不需另做簡報</span><span class="plus" aria-hidden="true">＋</span><span class="seg"><b><span data-count="7">7</span><small>分鐘</small></b>提問：題目從初審意見表單中抽選</span><span class="total">每組 <b>15</b> 分鐘</span></div>
+    <div class="oneline"><span class="seg"><b><span data-count="8">8</span><small>分鐘</small></b>現場示範</span><span class="plus" aria-hidden="true">＋</span><span class="seg"><b><span data-count="7">7</span><small>分鐘</small></b>提問</span><span class="total">每組 <b>15</b> 分鐘</span></div>
     <div class="table-scroll">
       <table>
         <thead><tr><th>項目</th><th>看什麼</th><th class="num">比重</th></tr></thead>
@@ -582,23 +585,23 @@ body.present #deck{display:block}
   <div class="dashes" data-dashes="prize" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>09</b><i></i>Prize</div><h2>獎金</h2></div>
-      <p class="lead">完成繳交即有基本獎金。初審與決審獎金不累加，依個人最高一級發放。</p>
+      <div><div class="idx"><b>08</b><i></i>Prize</div><h2>獎金</h2></div>
+      <p class="lead">通過資格檢核即有基本獎金。初審與決審獎金不累加，依個人最高一級發放。</p>
     </div>
     <div class="podium">
       <div><span>決審第 1 名</span><b data-count="30000">30,000</b></div>
       <div><span>決審第 2 名</span><b data-count="20000">20,000</b></div>
-      <div><span>決審第 3 名</span><b data-count="16000">16,000</b></div>
-      <div><span>決審第 4 名</span><b data-count="14000">14,000</b></div>
-      <div><span>決審第 5 名</span><b data-count="12000">12,000</b></div>
+      <div><span>決審第 3 名</span><b data-count="15000">15,000</b></div>
+      <div><span>決審第 4 名</span><b data-count="12000">12,000</b></div>
+      <div><span>決審第 5 名</span><b data-count="10000">10,000</b></div>
     </div>
     <div class="two">
       <table>
         <thead><tr><th>初審等級</th><th class="num">獎金（新台幣）</th></tr></thead>
         <tbody>
-          <tr><td>80 分以上</td><td class="num">10,000</td></tr>
-          <tr><td>70～79 分</td><td class="num">8,000</td></tr>
-          <tr><td>未達 70 分</td><td class="num">5,000</td></tr>
+          <tr><td>80 分以上</td><td class="num">8,000</td></tr>
+          <tr><td>70～79 分</td><td class="num">6,000</td></tr>
+          <tr><td>通過資格檢核、未達 70 分</td><td class="num">5,000</td></tr>
           <tr><td>未通過資格檢核（含補件未過）</td><td class="num">0</td></tr>
           <tr><td>最佳人氣獎（另計）</td><td class="num">3,000</td></tr>
         </tbody>
@@ -614,7 +617,7 @@ body.present #deck{display:block}
 <section class="sec" id="day" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>10</b><i></i>Final Round</div><h2>決賽流程</h2></div>
+      <div><div class="idx"><b>09</b><i></i>Final Round</div><h2>決賽流程</h2></div>
       <p class="lead">2027.01.14（四）尾牙午餐後，15:00 開始，約三小時。</p>
     </div>
     <div class="sched">
@@ -632,7 +635,7 @@ body.present #deck{display:block}
 <section class="sec tint" id="rules" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>11</b><i></i>Resources &amp; Rules</div><h2>資源與規範</h2></div>
+      <div><div class="idx"><b>10</b><i></i>Resources &amp; Rules</div><h2>資源與規範</h2></div>
       <p class="lead">工具自行選擇，資料使用請遵守以下規範。</p>
     </div>
     <div class="three">
@@ -665,7 +668,7 @@ body.present #deck{display:block}
 <section class="sec" id="refs">
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>12</b><i></i>References</div><h2>參考資料</h2></div>
+      <div><div class="idx"><b>11</b><i></i>References</div><h2>參考資料</h2></div>
       <p class="lead">以下網站與 GitHub 專案整理自設計中心的「收藏網站」清單，分為工具類、設計技法、GIS 與開放資料、立體導覽、其他作品與主題參考，提供選題發想、技術參考與作品呈現的觀摩起點。每項附上簡要說明；部分網站需在瀏覽器中執行程式才會顯示內容，說明中另有註記。</p>
     </div>
     <div class="filters" role="group" aria-label="依分類篩選" id="refFilters"></div>
@@ -846,7 +849,7 @@ document.querySelectorAll("[data-dashes]").forEach((el,i) => dashes(el, i+3));
 })();
 
 /* reveal + counters */
-const GROUPS = [".hero .rev,.hero .idx,.hero h1,.hero .sub,.hero .chip,.keydates div",".head > *",".factors li",".statement",".three > *",".themes > *",".flow .step",".keys > div",".stages > div",".two > *",".oneline",".bigsplit > div",".podium > div",".band",".table-scroll",".slot",".filters",".end .rev,.end h2,.end .lead"];
+const GROUPS = [".hero .rev,.hero .idx,.hero h1,.hero .sub,.hero .chip,.keydates div",".head > *",".factors li",".statement",".three > *",".fmt > *",".themes > *",".flow .step",".keys > div",".stages > div",".two > *",".oneline",".bigsplit > div",".podium > div",".band",".table-scroll",".slot",".filters",".end .rev,.end h2,.end .lead"];
 function tag(root){
   GROUPS.forEach(sel => {
     const seen = new Map();
