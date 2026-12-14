@@ -131,6 +131,8 @@ h1,h2,h3,h4{font-family:var(--font);margin:0;line-height:1.3}
 .band .dashes{right:-3%;top:-40%;width:40%;height:180%;opacity:.55}
 
 /* submit */
+.checklist.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.4em}
+.checklist.cols2 li:nth-last-child(2){border-bottom:0}
 .card.warn{border-color:#FB8257;border-top:4px solid #FB8257}
 .xlist{list-style:none;padding:0;margin:0}
 .xlist li{position:relative;padding:.55em 0 .55em 2em;border-bottom:1px solid var(--line)}
@@ -366,7 +368,7 @@ body.present #deck{display:block}
   .wrap{padding:0 20px}
   .sec{font-size:16px;padding:4em 0}
   .hero{min-height:0}.hero h1{font-size:2.6em}.hero .dashes{display:none}
-  .head,.keydates,.three,.fmt,.themes,.flow,.stages,.two,.podium,.bigsplit,.refgrid,.keys{grid-template-columns:minmax(0,1fr)}
+  .head,.keydates,.three,.fmt,.checklist.cols2,.themes,.flow,.stages,.two,.podium,.bigsplit,.refgrid,.keys{grid-template-columns:minmax(0,1fr)}
   .keydates,.keys{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow::before,.flow::after{display:none}
   .g-row{grid-template-columns:8.5em minmax(0,1fr)}
@@ -535,36 +537,21 @@ body.present #deck{display:block}
   </div>
 </section>
 
-<section class="sec tint" id="deploy-steps" data-slide data-dense>
+<section class="sec tint" id="deploy-steps" data-slide>
   <div class="wrap">
     <div class="head">
-      <div><div class="idx"><b>05</b><i></i>Deploy · Check</div><h2>部署步驟與自我檢查</h2></div>
-      <p class="lead">已經有慣用平台的人照自己的方式部署即可。沒部署過的話，靜態網頁最快的做法是 Netlify Drop：把網頁資料夾拖進瀏覽器就上線，不用寫指令。</p>
+      <div><div class="idx"><b>05</b><i></i>Check</div><h2>交件前自我檢查</h2></div>
+      <p class="lead">任何一項露出身分，評審就不是匿名看作品了。交件前逐項確認：</p>
     </div>
-    <div class="two">
-      <div class="card">
-        <h3>Netlify Drop 部署步驟</h3>
-        <ol class="steps">
-          <li>先註冊並登入 Netlify 免費帳號。沒登入就拖上去的網站會加上臨時密碼，評審打不開。</li>
-          <li>確認資料夾最外層有 index.html，然後打開 Netlify Drop 頁面，把整個資料夾拖進去。</li>
-          <li>上線後平台會給一個網址，名稱是隨機的也沒關係，把這個網址私訊給主辦即可。</li>
-          <li>用無痕視窗打開這個網址，確認看得到、功能正常。</li>
-          <li>之後要更新，在同一個專案重新拖一次資料夾，網址不變。</li>
-        </ol>
-        <p class="note" style="margin:.6em 0 0">參考：<a href="https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/" target="_blank" rel="noopener">Netlify Drop quickstart</a></p>
-      </div>
-      <div class="card">
-        <h3>交件前自我檢查</h3>
-        <p class="note" style="margin:0 0 .4em">任何一項露出身分，評審就不是匿名看作品了。交件前逐項確認：</p>
-        <ul class="checklist">
-          <li>網址只私訊給主辦，沒有貼在群組</li>
-          <li>網頁內容、頁尾、關於我、網頁標題都沒有姓名或個人帳號</li>
-          <li>網頁上沒有連到個人 GitHub、社群帳號或個人信箱</li>
-          <li>用的是虛構或公開資料，沒有標案、客戶或內部資料</li>
-          <li>60 秒操作錄影有字幕，沒有自己的聲音、臉或姓名</li>
-          <li>用無痕視窗打開網址，不用登入、沒有密碼就看得到</li>
-        </ul>
-      </div>
+    <div class="card">
+      <ul class="checklist cols2">
+        <li>網址只私訊給主辦，沒有貼在群組</li>
+        <li>網頁內容、頁尾、關於我、網頁標題都沒有姓名或個人帳號</li>
+        <li>網頁上沒有連到個人 GitHub、社群帳號或個人信箱</li>
+        <li>用的是虛構或公開資料，沒有標案、客戶或內部資料</li>
+        <li>60 秒操作錄影有字幕，沒有自己的聲音、臉或姓名</li>
+        <li>用無痕視窗打開網址，不用登入、沒有密碼就看得到</li>
+      </ul>
     </div>
   </div>
 </section>
