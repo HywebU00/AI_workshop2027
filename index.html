@@ -396,7 +396,7 @@ body.present #deck{display:block}
   <img class="logo" src="assets/hyweb-color.png" alt="HYweb 凌網">
   <nav aria-label="頁內導覽">
     <span class="navpill" aria-hidden="true"></span>
-    <a href="#purpose">目的</a><a href="#themes">主題與選題</a><a href="#submit">作品形式與繳交</a><a href="#deploy">部署</a><a href="#timeline">時程</a><a href="#check">評審</a><a href="#prize">獎金</a><a href="#day">決賽流程</a><a href="#rules">規範</a><a href="#refs">參考資料</a>
+    <a href="#purpose">目的</a><a href="#themes">主題與選題</a><a href="#entries">主題分享</a><a href="#submit">作品形式與繳交</a><a href="#deploy">部署</a><a href="#timeline">時程</a><a href="#check">評審</a><a href="#prize">獎金</a><a href="#day">決賽流程</a><a href="#rules">規範</a><a href="#refs">參考資料</a>
   </nav>
   <button class="btn" type="button" id="presentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>簡報模式</button>
 </header>
@@ -468,6 +468,28 @@ body.present #deck{display:block}
   </div>
 </section>
 
+<section class="sec" id="entries" data-slide data-dense>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx"><i></i>Entries</div><h2>主題分享</h2></div>
+    </div>
+    <div class="themes">
+      <article class="theme"><h3>借月之夜</h3><p>在瀏覽器裡打開的互動立體書，用手勢或滑鼠摘下月亮引路帶精靈回家，書頁的開合角度是最後一道謎題。</p><ul><li>ChatGPT、Codex、Blender、WebGL 2、Canvas、Playwright</li></ul></article>
+      <article class="theme"><h3>買菜行情小幫手</h3><p>像看股票一樣讀農產批發行情，切換交易日比較同市場菜價，由東坡依料理方式提示替代食材，整理成菜籃。</p><ul><li>Vue 3、政府開放資料 API、ECharts、Codex</li></ul></article>
+      <article class="theme"><h3>CardMuse 祝福製造所</h3><p>選一件數位典藏古畫，挑風格、寫祝福、署名，生成可分享的動態賀卡；收卡的人開卡後能畫中尋寶，回看原作。</p><ul><li>ChatGPT、Magnific、Figma、Codex、Supabase、Vercel</li></ul></article>
+      <article class="theme"><h3>食光日常</h3><p>拍照、上傳或打字記錄每餐，AI 辨識食物估算熱量與營養，把數據轉成好懂的圖表，再給下一餐的調整方向。</p><ul><li>ChatGPT、Figma、Figma MCP、Codex、VS Code、OpenAI／Gemini API、GitHub、Vercel</li></ul></article>
+      <article class="theme"><h3>霧林裡的紅檜</h3><p>把一棵紅檜當成一棟大樓，從樹冠層捲動到地底根系，認識住在每一層的生物，側邊即時顯示高度、日照與濕度。</p><ul><li>可捲動的主題網站（工具未定）</li></ul></article>
+      <article class="theme"><h3>日常留聲機</h3><p>點擊場景裡的探索點認識地方故事、聆聽在地聲音，蒐集聲音片段生成專屬聲景通行證，當作實地順遊的起點。</p><ul><li>ChatGPT Plus（Codex）、Gemini、Photoshop、Pixabay、剪映、GitHub Pages</li></ul></article>
+      <article class="theme"><h3>BOOK CABIN 書艙屋</h3><p>選一個當下的心情就切換書單與推薦語，再用雙向地圖從書找地點、從地點找書，收進我的書艙。</p><ul><li>ChatGPT、Figma、AI Coding（Cursor／Claude）</li></ul></article>
+      <article class="theme"><h3>我的森林小夥伴</h3><p>電腦裡的森林精靈咕米會用動作回應你，掃 QR Code 配對後跳進手機 AR 落在桌上，朋友加入可以一起互動。</p><ul><li>ChatGPT、Codex、Blender、Three.js、MindAR、Cloudflare Workers、Playwright</li></ul></article>
+      <article class="theme"><h3>那天的月亮鐘模樣？</h3><p>輸入生日或紀念日讓安提基特拉機械轉到那一天，從表盤讀出當天月相，轉動三盤觀察曆法，再帶走一張圖卡。</p><ul><li>Figma、Three.js、HTML／SCSS／JS、Canvas、ChatGPT／Codex、Cloudflare Pages</li></ul></article>
+      <article class="theme"><h3>讀懂我的紅字 BodyMap</h3><p>點選人體地圖上的器官查詢健檢指標，拖曳滑桿看自己的數值落在哪一段，再取得飲食、運動與就醫建議。</p><ul><li>Codex、Gemini、Antigravity、Three.js、Blender</li></ul></article>
+      <article class="theme"><h3>同一座城市，不同的好天氣</h3><p>勾選同行的人與想做的事，比對公園設施與鄰近空品測站，找出需求不同的一群人都適合去的地方。</p><ul><li>Claude、Codex、Leaflet、GSAP、Vercel</li></ul></article>
+      <article class="theme"><h3>好好說再見</h3><p>用線上告別式認識殯葬禮俗，留下自己的告別心願書；另一邊整合跨機關資訊，給家屬可追蹤的身後事待辦清單。</p><ul><li>ChatGPT、Claude、Codex、Gemini、ElevenLabs、Figma、GitHub</li></ul></article>
+    </div>
+  </div>
+</section>
+
 <section class="sec tint" id="submit" data-slide data-dense>
   <div class="wrap">
     <div class="head">
@@ -499,7 +521,7 @@ body.present #deck{display:block}
         <h3>交件，逾時不候，需包含：</h3>
         <ol>
           <li><b>作品</b>：可直接體驗的連結或檔案（全部雲端，請將連結設置在作品網頁中）。</li>
-          <li><b>作品網頁</b>：一頁式，形式不拘，自行部署上線，並將網址私下提供給主辦單位，內容須包含目標、對象、作品連結與 60 秒影片、做法與使用工具、製作過程、心得。</li>
+          <li><b>作品網頁</b>：一頁式，形式不拘，自行部署上線，並將網址私下提供給主辦單位，內容須包含：作品名稱與一句話說明、目標、對象、作品連結與 60 秒影片、怎麼開始操作（第一步做什麼、需要什麼裝置、建議用手機或電腦、要不要開攝影機或聲音）、做法與使用工具（為什麼選它、中途有沒有換過）、製作過程（AI 給了什麼建議、你怎麼判斷、哪裡失敗、後來怎麼解決）、資料標註（哪些是真實資料、哪些是模擬或尚未確認）、素材來源與授權、已知的限制（哪些沒做完、哪些情況會不準或會壞掉）、心得。網頁上不得出現姓名與工號。</li>
           <li><b>60 秒影片</b>：產品與網站錄下實際操作畫面；影片作品剪一段 60 秒精華；解決方案錄下示範流程。加上字幕，配音不可以用自己的聲音，不露臉、不出現姓名。用於決賽當天播放。</li>
         </ol>
       </div>
@@ -603,6 +625,7 @@ body.present #deck{display:block}
   <div class="wrap">
     <div class="head">
       <div><div class="idx"><b>08</b><i></i>Review · Step 2</div><h2>初審<small class="hdate">2027.01.12（二）～01.13（三）</small></h2></div>
+      <p class="lead">評審以編號逐件打開作品、親手操作後給分，電腦與手機各開一次。作品網頁用來瞭解作品意圖與查核製作紀錄，不另外計分。</p>
     </div>
     <div class="two">
       <div class="table-scroll">
